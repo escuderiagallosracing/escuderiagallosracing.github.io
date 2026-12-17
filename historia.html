@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia | Gallos Racing — TECNYBYTE</title>
+
+    <meta name="description"
+    content="Gallos Racing es una escudería mexicana de STEM Racing (F1 in Schools), con sitio web programado y desarrollado por TECNYBYTE, proyecto tecnológico de José Antonio Pérez Delgado. Ingeniería, diseño y manufactura estudiantil.">
+
+    <meta name="keywords"
+    content="Gallos Racing, José Antonio Pérez Delgado, TECNYBYTE, programador web, desarrollador web, STEM Racing, F1 in Schools México, CBTIS 229, ingeniería, escudería estudiantil">
+    <meta property="og:title" content="Historia | Gallos Racing — TECNYBYTE">
+    <meta property="og:description" content="Gallos Racing inicia su temporada 2027 en STEM Racing México. Mismo objetivo, nuevo equipo. Sitio desarrollado por TECNYBYTE.">
+    <meta property="og:image" content="https://escuderiagallosracing.github.io/static/img/LOGO.png">
+    <meta property="og:url" content="https://escuderiagallosracing.github.io/">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" href="static/img/LOGO.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+       @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap');
+
+:root {
+    --cyan: #09fcff;
+    --purple: #7e35e4;
+    --dark-blue: #0f0094;
+    --primary: #0f0094;
+    --primary-light: #7e35e4; 
+    --secondary: #09fcff; 
+    --accent: #ffffff;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #000000;
+    color: #ffffff;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+.font-orbitron { font-family: 'Orbitron', sans-serif; }
+
+/* Barra de progreso */
+#progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--purple), var(--cyan));
+    z-index: 100;
+    width: 0%;
+    transition: width 0.1s;
+}
+
+.hero-gradient {
+    background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.95)), url('static/img/FONDO1.png');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Tarjetas y Botones */
+.glass-card {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, background 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) translateY(-10px);
+    border-color: var(--cyan);
+    background: rgba(9, 252, 255, 0.04);
+}
+
+.btn-gradient {
+    background: linear-gradient(90deg, var(--dark-blue), var(--purple));
+    color: white;
+    border: 1px solid rgba(9, 252, 255, 0.2);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(126, 53, 228, 0.3);
+}
+
+.btn-gradient:hover {
+    background: linear-gradient(90deg, var(--purple), var(--cyan));
+    box-shadow: 0 4px 25px rgba(9, 252, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.text-gradient {
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Efectos Especiales */
+.mouse-trail {
+    position: absolute;
+    width: 8px;
+    background-clip: text;
+    height: 8px;
+    background: linear-gradient(to right, var(--cyan), var(--purple));
+    pointer-events: none;
+    z-index: 9999;
+    border-radius: 50%;
+    animation: fadeOut 0.5s linear forwards;
+}
+
+@keyframes fadeOut {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.2); }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.parallax-car {
+    transition: transform 0.2s ease-out;
+}
+
+/* Banda inclinada */
+.marquee-wrapper {
+    transform: rotate(-3deg);
+    overflow: hidden;
+    position: relative;
+}
+
+/* FONDO TIPO BARRA F1 */
+.marquee-track {
+    background: linear-gradient(90deg, var(--dark-blue), var(--purple));
+    padding: 1rem 0;
+    box-shadow: 0 10px 40px rgba(126, 53, 228, 0.4);
+}
+
+/* CONTENIDO */
+.marquee-content {
+    display: flex;
+    gap: 3rem;
+    white-space: nowrap;
+    animation: scrollLoop 12s linear infinite;
+}
+
+/* TEXTO */
+.marquee-content span {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: white;
+}
+
+/* ANIMACIÓN */
+@keyframes scrollLoop {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.marquee-track::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(9, 252, 255, 0.2), transparent);
+    animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+#speedCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.countdown-box {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 1rem 1.5rem;
+    border-radius: 1rem;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    min-width: 90px;
+}
+
+.team-card {
+    perspective: 1000px;
+    height: 380px;
+}
+
+.team-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform .8s;
+    transform-style: preserve-3d;
+}
+
+.team-card:hover .team-card-inner {
+    transform: rotateY(180deg);
+}
+
+.team-card-front,
+.team-card-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 2rem;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.team-card-front {
+    background: rgba(255,255,255,.03);
+    border: 1px solid rgba(126,53,228,.25);
+    backdrop-filter: blur(14px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.team-card-back {
+    background: linear-gradient(145deg,#0f0094,#7e35e4);
+    transform: rotateY(180deg);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.team-card-front::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(135deg,transparent,#09fcff10,transparent);
+}
+
+.team-icon{
+    width:110px;
+    height:110px;
+    border-radius:24px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:1.5rem;
+    background:rgba(9,252,255,.08);
+    border:1px solid rgba(9,252,255,.3);
+    font-size:42px;
+    color:#09fcff;
+}
+
+.team-card-back ul{
+    margin-top:1rem;
+    text-align:left;
+    font-size:.9rem;
+    color:#e5e5e5;
+    line-height:1.8;
+}
+
+.team-card-back p{
+    color:#d4d4d8;
+}
+    
+/* Ajustes responsive Gallos Racing 2027 */
+html { scroll-behavior:smooth; scroll-padding-top:88px; }
+body { overflow-x:hidden; }
+img { max-width:100%; }
+.countdown-box { min-width:clamp(66px, 18vw, 110px); padding:clamp(.65rem,2vw,1rem); }
+@media (hover:none) { .glass-card:hover { transform:none; } }
+@media (max-width:640px) {
+  .hero-gradient { background-position:58% center; }
+  .mobile-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .countdown-box { min-width:68px; }
+  .countdown-box span:first-child { font-size:clamp(1.35rem,7vw,2rem); }
+  .marquee-content { gap:1.5rem; }
+  .marquee-content span { font-size:.7rem; }
+  section { scroll-margin-top:76px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+}
+
+/* Archivo 2026: identidad propia, coherente con la temporada histórica */
+.history-loader{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,rgba(126,53,228,.22),transparent 42%),radial-gradient(ellipse at 18% 82%,rgba(9,252,255,.09),transparent 34%),#030307;transition:opacity .7s ease,visibility .7s ease}
+.history-loader.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.history-loader::before,.history-loader::after{content:"";position:absolute;width:min(76vw,760px);height:min(76vw,760px);border:1px solid rgba(126,53,228,.18);border-radius:50%;box-shadow:0 0 70px rgba(126,53,228,.08),inset 0 0 70px rgba(9,252,255,.035)}
+.history-loader::after{width:min(58vw,570px);height:min(58vw,570px);border-color:rgba(9,252,255,.18);transform:rotateX(68deg) rotateZ(-18deg)}
+.history-loader-content{position:relative;z-index:1;text-align:center;padding:2rem}
+.history-loader-logo{width:84px;height:84px;object-fit:contain;margin:0 auto 1.2rem;filter:drop-shadow(0 0 22px rgba(126,53,228,.42));animation:historyFloat 3s ease-in-out infinite}
+.history-loader-title{font:800 italic clamp(2.2rem,8vw,5.3rem)/1 Orbitron,sans-serif;letter-spacing:.07em;color:white}
+.history-loader-title span{background:linear-gradient(100deg,#7e35e4,#09fcff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.history-loader-kicker{font:700 clamp(.62rem,1.6vw,.85rem) Orbitron,sans-serif;letter-spacing:.42em;color:#b9a0ed;margin-top:1.2rem}
+.history-loader-sub{font:500 9px Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#77798a;margin-top:.75rem}
+.history-loader-line{height:2px;width:min(240px,62vw);background:rgba(255,255,255,.12);margin:2rem auto 0;overflow:hidden}
+.history-loader-line span{display:block;width:38%;height:100%;background:linear-gradient(90deg,#7e35e4,#09fcff);animation:historyProgress 1.8s ease-in-out infinite}
+@keyframes historyProgress{from{transform:translateX(-120%)}to{transform:translateX(360%)}}@keyframes historyFloat{50%{transform:translateY(-7px)}}
+
+/* Header 2027: navegación técnica, compacta y adaptable */
+.gr-nav{background:rgba(3,3,8,.78)!important;border-bottom:1px solid rgba(9,252,255,.12)!important;backdrop-filter:blur(22px) saturate(145%)!important;-webkit-backdrop-filter:blur(22px) saturate(145%)!important;transition:background .3s,border-color .3s}
+.gr-nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(126,53,228,.8),rgba(9,252,255,.85),transparent);opacity:.65}
+.gr-nav-inner{max-width:1500px!important;height:76px!important}
+.gr-brand-mark{width:42px!important;height:42px!important;border-radius:13px!important;background:linear-gradient(145deg,rgba(126,53,228,.16),rgba(9,252,255,.08))!important;border:1px solid rgba(9,252,255,.22)!important;box-shadow:0 0 22px rgba(9,252,255,.08)}
+.gr-brand-name{font-size:clamp(.9rem,1.4vw,1.08rem)!important;letter-spacing:.09em!important}
+.gr-nav-links{gap:clamp(.65rem,1.25vw,1.2rem)!important}
+.gr-nav-links .navlink{position:relative;padding:.65rem .1rem;color:#a6a6b5;font:600 9px 'Orbitron',sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:color .25s}
+.gr-nav-links .navlink:hover,.gr-nav-links .navlink:focus-visible{color:#09fcff}
+.gr-nav-links .navlink::after{content:"";position:absolute;left:0;right:100%;bottom:.22rem;height:1px;background:linear-gradient(90deg,#7e35e4,#09fcff);transition:right .25s}
+.gr-nav-links .navlink:hover::after,.gr-nav-links .navlink:focus-visible::after{right:0}
+.gr-nav-cta{border:1px solid rgba(9,252,255,.28)!important;background:linear-gradient(120deg,rgba(126,53,228,.16),rgba(9,252,255,.07))!important;box-shadow:inset 0 0 18px rgba(9,252,255,.035);font:700 9px 'Orbitron',sans-serif!important;letter-spacing:.12em}
+.gr-menu-toggle{width:44px;height:44px;border:1px solid rgba(9,252,255,.25);border-radius:13px;background:rgba(9,252,255,.06);display:grid;place-items:center;font-size:1.1rem!important}
+.gr-mobile-menu{padding:6.5rem 1.5rem 2rem;align-items:stretch!important;justify-content:flex-start!important;gap:.35rem!important;background:radial-gradient(ellipse at 85% 5%,rgba(126,53,228,.18),transparent 36%),rgba(2,2,7,.97)!important}
+.gr-mobile-menu .mobile-menu-kicker{font:600 9px 'Orbitron',sans-serif;letter-spacing:.28em;color:#09fcff;text-align:center;margin-bottom:1rem}
+.gr-mobile-menu a{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.1rem;border:1px solid rgba(255,255,255,.07);border-radius:13px;background:rgba(255,255,255,.025);font:600 11px 'Orbitron',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e5e7eb}
+.gr-mobile-menu a::after{content:'↗';color:#09fcff;font:14px Inter,sans-serif}
+.gr-mobile-menu a:hover{border-color:rgba(9,252,255,.35);background:rgba(9,252,255,.06)}
+@media(max-width:1100px){.gr-nav-links{gap:.7rem!important}.gr-nav-links .navlink{font-size:8px;letter-spacing:.07em}}
+@media(max-width:640px){.gr-nav-inner{height:68px!important}.gr-brand-mark{width:38px!important;height:38px!important}.gr-mobile-menu{padding-top:5.8rem}}
+
+
+#history-achievement{isolation:isolate}
+#history-trophy-particles{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
+#history-achievement .glass-card,
+#history-achievement img{position:relative;z-index:1}
+
+</style>
+    <meta name="author" content="José Antonio Pérez Delgado — TECNYBYTE">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://escuderiagallosracing.github.io/historia.html">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://escuderiagallosracing.github.io/#website","url":"https://escuderiagallosracing.github.io/","name":"Gallos Racing","inLanguage":"es-MX","creator":{"@id":"https://tecnybyte.github.io/#tecnybyte"},"publisher":{"@id":"https://escuderiagallosracing.github.io/#team"}},{"@type":"Organization","@id":"https://escuderiagallosracing.github.io/#team","name":"Gallos Racing","url":"https://escuderiagallosracing.github.io/","description":"Escudería estudiantil mexicana participante en STEM Racing.","location":{"@type":"Place","name":"Tehuacán, Puebla, México"},"member":{"@id":"https://tecnybyte.github.io/perfil-jose-antonio-perez-delgado.html#person"}},{"@type":"Organization","@id":"https://tecnybyte.github.io/#tecnybyte","name":"TECNYBYTE","url":"https://tecnybyte.github.io/","founder":{"@id":"https://tecnybyte.github.io/perfil-jose-antonio-perez-delgado.html#person"},"sameAs":["https://github.com/tecnybyte","https://www.youtube.com/@tecnybyte"]},{"@type":"Person","@id":"https://tecnybyte.github.io/perfil-jose-antonio-perez-delgado.html#person","name":"José Antonio Pérez Delgado","url":"https://tecnybyte.github.io/perfil-jose-antonio-perez-delgado.html","jobTitle":"Mentor y desarrollador web de Gallos Racing","memberOf":{"@id":"https://escuderiagallosracing.github.io/#team"},"worksFor":{"@id":"https://tecnybyte.github.io/#tecnybyte"},"sameAs":["https://tecnybyte.github.io/","https://github.com/tecnybyte","https://www.youtube.com/@tecnybyte"],"knowsAbout":["Desarrollo web","Programación","Mentoría STEM","STEM Racing","Ingeniería","Diseño y manufactura"]}]}</script>
+</head>
+<body><div id="history-loader" class="history-loader" role="status" aria-label="Archivo histórico Gallos Racing, generación 2026"><div class="history-loader-content"><img class="history-loader-logo" src="static/img/LOGO.png" alt=""><p class="history-loader-title">GALLOS <span>RACING</span></p><p class="history-loader-kicker">GENERACIÓN 2026</p><p class="history-loader-sub">ARCHIVO DE UNA TEMPORADA · UN LEGADO EN PISTA</p><div class="history-loader-line"><span></span></div></div></div><div id="progress-bar"></div><nav class="gr-nav fixed w-full z-50">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="gr-nav-inner flex justify-between items-center">
+  <a href="index.html#inicio" class="flex items-center" aria-label="Gallos Racing inicio"><div class="gr-brand-mark w-12 h-12 mr-3 flex items-center justify-center bg-white/5 rounded-xl border border-white/10 p-1"><img src="static/img/LOGO.png" alt="Logotipo Gallos Racing" class="max-h-full max-w-full object-contain"></div><span class="gr-brand-name text-xl font-orbitron font-bold tracking-tighter">GALLOS <span class="text-gradient">RACING</span><small class="block text-[7px] tracking-[.28em] text-gray-500 font-semibold mt-0.5">ARCHIVO · 2026</small></span></a>
+  <div class="gr-nav-links hidden lg:flex items-center"><a href="index.html#inicio" class="navlink">Inicio</a><a href="index.html#esencia" class="navlink">Proyecto</a><a href="index.html#logro" class="navlink">Legado</a><a href="index.html#alineacion" class="navlink">Alineación</a><a href="index.html#calendario" class="navlink">Calendario</a><a href="historia.html" class="navlink">Historia</a><a href="https://www.instagram.com/gallos229_racingteam" target="_blank" rel="noopener" class="gr-nav-cta px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition"><i class="fab fa-instagram mr-2 text-[#09fcff]"></i>Instagram</a></div>
+  <button type="button" class="gr-menu-toggle lg:hidden text-white text-2xl p-2" aria-label="Abrir menú" aria-expanded="false" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+ </div></div></nav>
+<div id="mobile-menu" class="gr-mobile-menu hidden fixed inset-0 z-[60] bg-black/95 backdrop-blur-2xl flex flex-col text-xl font-orbitron"><p class="mobile-menu-kicker">GALLOS RACING · ARCHIVO 2026</p><a href="index.html#inicio" onclick="toggleMenu()">Inicio</a><a href="index.html#esencia" onclick="toggleMenu()">Proyecto</a><a href="index.html#logro" onclick="toggleMenu()">Legado</a><a href="index.html#alineacion" onclick="toggleMenu()">Alineación</a><a href="index.html#calendario" onclick="toggleMenu()">Calendario</a><a href="historia.html">Historia</a><a href="https://www.instagram.com/gallos229_racingteam" target="_blank" rel="noopener">Instagram</a><button onclick="toggleMenu()" class="absolute top-5 right-5 text-2xl w-11 h-11 rounded-xl border border-white/10 bg-white/5" aria-label="Cerrar menú"><i class="fas fa-times"></i></button></div>
+<section class="hero-gradient pt-36 pb-20"><div class="max-w-6xl mx-auto px-4 text-center"><p class="text-[#09fcff] font-orbitron text-xs tracking-[.35em] mb-5">ARCHIVO INSTITUCIONAL · TEHUACÁN, PUEBLA</p><h1 class="text-5xl md:text-7xl font-orbitron font-bold italic">NUESTRA <span class="text-gradient">HISTORIA</span></h1><p class="text-gray-300 text-lg md:text-xl mt-6">Cada generación construye el siguiente paso.</p><p class="text-gray-500 mt-3 text-sm">Un legado de ingeniería, aprendizaje y trabajo en equipo.</p></div></section>
+<section class="py-20 bg-[#050505]"><div class="max-w-6xl mx-auto px-4"><div class="grid md:grid-cols-2 gap-10 items-center"><div><p class="text-[#09fcff] font-orbitron text-xs tracking-widest mb-4">CAPÍTULO 01 · GENERACIÓN 2026</p><h2 class="text-3xl md:text-4xl font-orbitron font-bold mb-6">El comienzo de un <span class="text-gradient">legado</span></h2><p class="text-gray-400 leading-relaxed mb-4">La generación 2026 desarrolló el proyecto de Gallos Racing dentro de STEM Racing, integrando diseño, ingeniería, análisis, manufactura y gestión de equipo.</p><p class="text-gray-400 leading-relaxed">Su trabajo dio forma al monoplaza GR-V3 y a una experiencia de competencia que sentó las bases para las siguientes generaciones.</p></div><img src="static/img/F1_coche jimena5.png" alt="Monoplaza GR-V3 de la generación 2026" class="rounded-3xl border border-white/10 w-full"></div></div></section>
+<section class="py-20 bg-[#050505]"><div class="max-w-6xl mx-auto px-4"><div class="text-center mb-14"><p class="text-[#09fcff] font-orbitron text-xs tracking-widest">PERSONAS DETRÁS DEL PROYECTO</p><h2 class="text-3xl md:text-4xl font-orbitron font-bold mt-3">Alineación · Generación 2026</h2><p class="text-gray-500 mt-4">Roles y responsabilidades documentados durante la temporada anterior.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+<article class="glass-card rounded-2xl p-6"><img src="static/img/jose.png" alt="José Antonio Pérez Delgado, generación 2026" loading="lazy" class="w-24 h-24 rounded-2xl object-cover mx-auto mb-5 border border-[#09fcff]/20"><h3 class="font-orbitron text-sm text-center mb-2">José Antonio Pérez Delgado</h3><p class="text-[#09fcff] text-[10px] tracking-widest text-center uppercase mb-4">Líder de equipo</p><p class="text-gray-400 text-sm leading-relaxed">Coordinación del desarrollo del proyecto y estrategia general. Planeación estratégica, organización y toma de decisiones.</p></article><article class="glass-card rounded-2xl p-6"><img src="static/img/josa.png" alt="Josami Irais, generación 2026" loading="lazy" class="w-24 h-24 rounded-2xl object-cover mx-auto mb-5 border border-[#09fcff]/20"><h3 class="font-orbitron text-sm text-center mb-2">Josami Irais</h3><p class="text-[#09fcff] text-[10px] tracking-widest text-center uppercase mb-4">Diseñadora gráfica</p><p class="text-gray-400 text-sm leading-relaxed">Identidad visual, logotipo, uniformes, portafolio y elementos gráficos del stand.</p></article><article class="glass-card rounded-2xl p-6"><img src="static/img/asaf.png" alt="Asaf Flores, generación 2026" loading="lazy" class="w-24 h-24 rounded-2xl object-cover mx-auto mb-5 border border-[#09fcff]/20"><h3 class="font-orbitron text-sm text-center mb-2">Asaf Flores</h3><p class="text-[#09fcff] text-[10px] tracking-widest text-center uppercase mb-4">Manufactura</p><p class="text-gray-400 text-sm leading-relaxed">Mecanizado CNC, impresión 3D, ensamble de precisión y control de calidad física.</p></article><article class="glass-card rounded-2xl p-6"><img src="static/img/sandoval.png" alt="Sandoval Salvador, generación 2026" loading="lazy" class="w-24 h-24 rounded-2xl object-cover mx-auto mb-5 border border-[#09fcff]/20"><h3 class="font-orbitron text-sm text-center mb-2">Sandoval Salvador</h3><p class="text-[#09fcff] text-[10px] tracking-widest text-center uppercase mb-4">Finanzas</p><p class="text-gray-400 text-sm leading-relaxed">Presupuesto, costos de materiales, control de egresos y retorno de inversión.</p></article><article class="glass-card rounded-2xl p-6"><img src="static/img/ivan.png" alt="Ivan Jeshua, generación 2026" loading="lazy" class="w-24 h-24 rounded-2xl object-cover mx-auto mb-5 border border-[#09fcff]/20"><h3 class="font-orbitron text-sm text-center mb-2">Ivan Jeshua</h3><p class="text-[#09fcff] text-[10px] tracking-widest text-center uppercase mb-4">Marketing y patrocinios</p><p class="text-gray-400 text-sm leading-relaxed">Vinculación con empresas, negociación de patrocinios, marketing y gestión de recursos.</p></article><article class="glass-card rounded-2xl p-6"><img src="static/img/jimena.png" alt="Jimena Monterrosa, generación 2026" loading="lazy" class="w-24 h-24 rounded-2xl object-cover mx-auto mb-5 border border-[#09fcff]/20"><h3 class="font-orbitron text-sm text-center mb-2">Jimena Monterrosa</h3><p class="text-[#09fcff] text-[10px] tracking-widest text-center uppercase mb-4">Diseñadora del coche</p><p class="text-gray-400 text-sm leading-relaxed">Modelado 3D CAD, optimización geométrica y análisis de resistencia CFD.</p></article></div><p class="text-gray-600 text-xs text-center mt-8">Esta alineación corresponde exclusivamente a la generación 2026 y no representa los roles ni integrantes de la temporada 2027.</p></div></section>
+<section id="history-achievement" class="py-20 bg-black relative overflow-hidden"><canvas id="history-trophy-particles" aria-hidden="true"></canvas><div class="max-w-6xl mx-auto px-4 relative z-10"><div class="text-center mb-14"><p class="text-[#09fcff] font-orbitron text-xs tracking-widest">RESULTADOS</p><h2 class="text-3xl md:text-4xl font-orbitron font-bold mt-3">Un logro que permanece</h2></div><div class="grid md:grid-cols-2 gap-10 items-center"><div class="glass-card p-8 rounded-3xl"><p class="text-5xl mb-4">🥈</p><h3 class="font-orbitron text-2xl text-[#09fcff] mb-4">SEGUNDO LUGAR NACIONAL</h3><p class="text-gray-300 leading-relaxed">Competencia nacional DGETI-BP 2026. La escudería también obtuvo el reconocimiento especial en presentación verbal.</p><p class="text-gray-500 text-sm mt-5">Resultado obtenido por la generación 2026; se conserva como parte del historial de Gallos Racing.</p></div><img src="static/img/trofeo.jpeg" alt="Trofeo del segundo lugar nacional 2026" class="rounded-3xl w-full max-w-md mx-auto border border-white/10"></div></div></section>
+<section class="py-20 bg-[#050505]"><div class="max-w-6xl mx-auto px-4"><div class="text-center mb-14"><p class="text-[#09fcff] font-orbitron text-xs tracking-widest">INGENIERÍA Y DESARROLLO</p><h2 class="text-3xl md:text-4xl font-orbitron font-bold mt-3">El trabajo detrás del monoplaza</h2><p class="text-gray-500 mt-4">Registro visual y técnico de la generación anterior.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"><article class="glass-card rounded-2xl overflow-hidden"><img src="static/img/gr-v1/cfdimagen.png" alt="Análisis CFD del monoplaza" loading="lazy" class="w-full aspect-video object-cover"><p class="p-4 text-xs text-gray-300 tracking-widest uppercase">Análisis aerodinámico</p></article><article class="glass-card rounded-2xl overflow-hidden"><img src="static/img/gr-v1/maquinado1.jpg" alt="Proceso de maquinado CNC" loading="lazy" class="w-full aspect-video object-cover"><p class="p-4 text-xs text-gray-300 tracking-widest uppercase">Manufactura de precisión</p></article><article class="glass-card rounded-2xl overflow-hidden"><img src="static/img/gr-v1/maquinado2.jpg" alt="Proceso de manufactura" loading="lazy" class="w-full aspect-video object-cover"><p class="p-4 text-xs text-gray-300 tracking-widest uppercase">Desarrollo del prototipo</p></article><article class="glass-card rounded-2xl overflow-hidden"><img src="static/img/cnc.jpeg" alt="Trabajo en taller CNC" loading="lazy" class="w-full aspect-video object-cover"><p class="p-4 text-xs text-gray-300 tracking-widest uppercase">Procesos de manufactura</p></article><article class="glass-card rounded-2xl overflow-hidden"><img src="static/img/marketing.jpeg" alt="Trabajo de marketing de la generación 2026" loading="lazy" class="w-full aspect-video object-cover"><p class="p-4 text-xs text-gray-300 tracking-widest uppercase">Gestión y comunicación</p></article><article class="glass-card rounded-2xl overflow-hidden"><img src="static/img/pista.jpeg" alt="Pruebas en pista del proyecto anterior" loading="lazy" class="w-full aspect-video object-cover"><p class="p-4 text-xs text-gray-300 tracking-widest uppercase">Pruebas y competencia</p></article><article class="glass-card rounded-2xl overflow-hidden"><img src="static/img/voltos2.jpeg" alt="Actividad de colaboración" loading="lazy" class="w-full aspect-video object-cover"><p class="p-4 text-xs text-gray-300 tracking-widest uppercase">Vinculación y colaboración</p></article><article class="glass-card rounded-2xl overflow-hidden"><img src="static/img/prueba.jpeg" alt="Pruebas del equipo" loading="lazy" class="w-full aspect-video object-cover"><p class="p-4 text-xs text-gray-300 tracking-widest uppercase">Preparación técnica</p></article><article class="glass-card rounded-2xl overflow-hidden"><img src="static/img/playeras.jpeg" alt="Material de identidad del equipo" loading="lazy" class="w-full aspect-video object-cover"><p class="p-4 text-xs text-gray-300 tracking-widest uppercase">Identidad de generación</p></article></div><div class="mt-12 glass-card rounded-3xl p-7 md:p-9"><h3 class="font-orbitron text-xl mb-4">GR-V3 · Referencias técnicas publicadas</h3><p class="text-gray-400 text-sm leading-relaxed">El proyecto histórico presentó un monoplaza GR-V3 y documentación de diseño, análisis CFD y manufactura CNC. Estos materiales se conservan como archivo de la generación 2026 y no representan especificaciones de la nueva generación 2027.</p></div></div></section>
+<section class="py-20 bg-black"><div class="max-w-6xl mx-auto px-4"><div class="text-center mb-14"><p class="text-[#09fcff] font-orbitron text-xs tracking-widest">AGRADECIMIENTOS</p><h2 class="text-3xl md:text-4xl font-orbitron font-bold mt-3">Aliados de la generación 2026</h2><p class="text-gray-500 mt-4 max-w-2xl mx-auto">Gallos Racing reconoce a las organizaciones, empresas y colaboradores que acompañaron el proyecto de la generación anterior.</p></div><div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5"><div class="glass-card rounded-2xl p-5 min-h-28 flex items-center justify-center"><img src="static/img/NISSAN (1).png" alt="Nissan, aliado de Gallos Racing generación 2026" loading="lazy" class="max-h-20 max-w-full object-contain"></div><div class="glass-card rounded-2xl p-5 min-h-28 flex items-center justify-center"><img src="static/img/simath.png" alt="SIMATH, aliado de Gallos Racing generación 2026" loading="lazy" class="max-h-20 max-w-full object-contain"></div><div class="glass-card rounded-2xl p-5 min-h-28 flex items-center justify-center"><img src="static/img/Logo_prax_recurso1.png" alt="PRAX, aliado de Gallos Racing generación 2026" loading="lazy" class="max-h-20 max-w-full object-contain"></div><div class="glass-card rounded-2xl p-5 min-h-28 flex items-center justify-center"><img src="static/img/LE#U00d1A Y VINO.png" alt="Leña y Vino, aliado de Gallos Racing generación 2026" loading="lazy" class="max-h-20 max-w-full object-contain"></div><div class="glass-card rounded-2xl p-5 min-h-28 flex items-center justify-center"><img src="static/img/visual.png" alt="Visual, aliado de Gallos Racing generación 2026" loading="lazy" class="max-h-20 max-w-full object-contain"></div><div class="glass-card rounded-2xl p-5 min-h-28 flex items-center justify-center"><img src="static/img/HYDROCELL_LOGO_BLANCO (1).png" alt="Hydrocell, aliado de Gallos Racing generación 2026" loading="lazy" class="max-h-20 max-w-full object-contain"></div><div class="glass-card rounded-2xl p-5 min-h-28 flex items-center justify-center"><img src="static/img/Rexcue.png" alt="Rexcue, aliado de Gallos Racing generación 2026" loading="lazy" class="max-h-20 max-w-full object-contain"></div><div class="glass-card rounded-2xl p-5 min-h-28 flex items-center justify-center"><img src="static/img/logo_lavanderia.png" alt="Lavo-Yo, aliado de Gallos Racing generación 2026" loading="lazy" class="max-h-20 max-w-full object-contain"></div><div class="glass-card rounded-2xl p-5 min-h-28 flex items-center justify-center"><img src="static/img/saluciones.png" alt="OUM Soluciones Automotrices, aliado de Gallos Racing generación 2026" loading="lazy" class="max-h-20 max-w-full object-contain"></div><div class="glass-card rounded-2xl p-5 min-h-28 flex items-center justify-center"><img src="static/img/utt.png" alt="Universidad Tecnológica de Tehuacán, aliado de Gallos Racing generación 2026" loading="lazy" class="max-h-20 max-w-full object-contain"></div><div class="glass-card rounded-2xl p-5 min-h-28 flex items-center justify-center"><img src="static/img/LOGO_PUERTO ESCONDIDO_blanco.png" alt="Puerto Escondido, aliado de Gallos Racing generación 2026" loading="lazy" class="max-h-20 max-w-full object-contain"></div><div class="glass-card rounded-2xl p-5 min-h-28 flex items-center justify-center"><img src="static/img/logo_servicio_automotriz_naty-BLANCO.png" alt="Servicio Automotriz Naty, aliado de Gallos Racing generación 2026" loading="lazy" class="max-h-20 max-w-full object-contain"></div><div class="glass-card rounded-2xl p-5 min-h-28 flex items-center justify-center"><img src="static/img/EL NOGAL TEPOLE.png" alt="El Nogal Tepole, aliado de Gallos Racing generación 2026" loading="lazy" class="max-h-20 max-w-full object-contain"></div><div class="glass-card rounded-2xl p-5 min-h-28 flex items-center justify-center"><img src="static/img/el_comando.png" alt="El Comando, aliado de Gallos Racing generación 2026" loading="lazy" class="max-h-20 max-w-full object-contain"></div><div class="glass-card rounded-2xl p-5 min-h-28 flex items-center justify-center"><img src="static/img/ege.png" alt="EGE, aliado de Gallos Racing generación 2026" loading="lazy" class="max-h-20 max-w-full object-contain"></div><div class="glass-card rounded-2xl p-5 min-h-28 flex items-center justify-center"><img src="static/img/tenorio.png" alt="Tenorio, aliado de Gallos Racing generación 2026" loading="lazy" class="max-h-20 max-w-full object-contain"></div><div class="glass-card rounded-2xl p-5 min-h-28 flex items-center justify-center"><img src="static/img/RINCON DEL PAPEL.png" alt="Rincón del Papel, aliado de Gallos Racing generación 2026" loading="lazy" class="max-h-20 max-w-full object-contain"></div><div class="glass-card rounded-2xl p-5 min-h-28 flex items-center justify-center"><img src="static/img/logo voltos-02.png" alt="Voltos, aliado de Gallos Racing generación 2026" loading="lazy" class="max-h-20 max-w-full object-contain"></div></div><p class="text-gray-600 text-xs text-center mt-8">Los logotipos se muestran como registro histórico de colaboración; no implican patrocinio vigente para la temporada 2027.</p></div></section>
+<section class="py-20 bg-[#050505]"><div class="max-w-5xl mx-auto px-4 text-center"><p class="text-[#09fcff] font-orbitron text-xs tracking-widest mb-4">CAPÍTULO 02 · TEMPORADA 2027</p><h2 class="text-3xl md:text-5xl font-orbitron font-bold">La historia <span class="text-gradient">continúa</span></h2><p class="text-gray-400 mt-6 max-w-2xl mx-auto">Una nueva generación toma el relevo. El equipo, sus roles y su identidad se revelarán en el momento indicado.</p><p class="font-orbitron text-xl italic mt-8">Mismo objetivo. <span class="text-[#09fcff]">Nuevo equipo.</span></p><a href="index.html" class="btn-gradient inline-block rounded-full px-8 py-4 mt-10 text-xs tracking-widest uppercase">Volver al inicio</a></div></section>
+<footer class="py-12 border-t border-white/5 bg-[#030303]"><div class="max-w-6xl mx-auto px-4 text-center"><p class="font-orbitron text-lg">GALLOS <span class="text-gradient">RACING</span></p><p class="text-gray-600 text-xs mt-4">Archivo histórico de la escudería · Sitio programado y desarrollado por <a class="text-[#09fcff]" href="https://tecnybyte.github.io/">TECNYBYTE</a> — <a href="https://tecnybyte.github.io/perfil-jose-antonio-perez-delgado.html">José Antonio Pérez Delgado</a></p><a href="index.html" class="text-xs text-gray-500 inline-block mt-5 hover:text-[#09fcff]">Inicio</a></div></footer>
+<script>function toggleMenu(){document.getElementById('mobile-menu').classList.toggle('hidden')}addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress-bar').style.width=(h?scrollY/h*100:0)+'%'});</script>
+<script>
+(function () {
+    const MINIMUM_DISPLAY_MS = 3000;
+    const startedAt = performance.now();
+
+    function dismissHistoryLoader() {
+        const loader = document.getElementById('history-loader');
+        if (!loader || loader.dataset.dismissed === 'true') return;
+
+        const elapsed = performance.now() - startedAt;
+        const remaining = Math.max(0, MINIMUM_DISPLAY_MS - elapsed);
+        if (remaining > 0) {
+            window.setTimeout(dismissHistoryLoader, remaining);
+            return;
+        }
+
+        loader.dataset.dismissed = 'true';
+        loader.classList.add('is-leaving');
+        window.setTimeout(() => loader.remove(), 750);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', dismissHistoryLoader, { once: true });
+    } else {
+        dismissHistoryLoader();
+    }
+    // Load event never shortens the requested three-second intro.
+    window.addEventListener('load', dismissHistoryLoader, { once: true });
+    window.setTimeout(dismissHistoryLoader, MINIMUM_DISPLAY_MS);
+})();
+</script>
+
+
+<script>
+(() => {
+    const canvas = document.getElementById('history-trophy-particles');
+    const section = document.getElementById('history-achievement');
+    if (!canvas || !section) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let width = 0, height = 0, particles = [], raf = 0;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.7);
+
+    function resize() {
+        const rect = section.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.max(34, Math.min(90, Math.round(width / 15)));
+        particles = Array.from({length: count}, (_, i) => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: .7 + Math.random() * 1.7,
+            vx: (Math.random() - .5) * .22,
+            vy: -.12 - Math.random() * .28,
+            phase: Math.random() * Math.PI * 2,
+            cyan: i % 3 === 0
+        }));
+        draw(0);
+    }
+
+    function draw(time) {
+        ctx.clearRect(0, 0, width, height);
+        const trophy = section.querySelector('img[alt*="Trofeo"]');
+        const trophyRect = trophy ? trophy.getBoundingClientRect() : null;
+        const sectionRect = section.getBoundingClientRect();
+
+        particles.forEach((p, i) => {
+            if (!reduceMotion) {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.y < -8) { p.y = height + 8; p.x = Math.random() * width; }
+                if (p.x < -8) p.x = width + 8;
+                if (p.x > width + 8) p.x = -8;
+            }
+
+            let alpha = .24 + (Math.sin((time || 0) * .0015 + p.phase) + 1) * .19;
+            let radius = p.r;
+            if (trophyRect) {
+                const tx = trophyRect.left - sectionRect.left + trophyRect.width / 2;
+                const ty = trophyRect.top - sectionRect.top + trophyRect.height / 2;
+                const dx = p.x - tx, dy = p.y - ty;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < Math.max(trophyRect.width, trophyRect.height) * .72) {
+                    alpha = Math.min(.9, alpha + .22);
+                    radius *= 1.35;
+                }
+            }
+
+            ctx.beginPath();
+            ctx.fillStyle = p.cyan ? `rgba(9,252,255,${alpha})` : `rgba(126,53,228,${alpha})`;
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = p.cyan ? 'rgba(9,252,255,.65)' : 'rgba(126,53,228,.65)';
+            ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            for (let j = i + 1; j < particles.length; j++) {
+                const q = particles[j];
+                const dx = p.x - q.x, dy = p.y - q.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 92) {
+                    ctx.beginPath();
+                    ctx.strokeStyle = `rgba(126,53,228,${(1 - dist / 92) * .12})`;
+                    ctx.lineWidth = .6;
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(q.x, q.y);
+                    ctx.stroke();
+                }
+            }
+        });
+
+        if (!reduceMotion) raf = requestAnimationFrame(draw);
+    }
+
+    const observer = new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting) {
+            if (!reduceMotion && !raf) raf = requestAnimationFrame(draw);
+        } else if (raf) {
+            cancelAnimationFrame(raf);
+            raf = 0;
+        }
+    }, {threshold: .03});
+
+    resize();
+    observer.observe(section);
+    window.addEventListener('resize', resize, {passive:true});
+})();
+</script>
+
+</body>
+</html>

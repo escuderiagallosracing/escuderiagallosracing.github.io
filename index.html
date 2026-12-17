@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gallos Racing | STEM Racing México — TECNYBYTE</title>
+    <title>Gallos Racing 2027 | STEM Racing México — TECNYBYTE</title>
 
     <meta name="description"
     content="Gallos Racing es una escudería mexicana de STEM Racing (F1 in Schools), con sitio web programado y desarrollado por TECNYBYTE, proyecto tecnológico de José Antonio Pérez Delgado. Ingeniería, diseño y manufactura estudiantil.">
 
     <meta name="keywords"
     content="Gallos Racing, José Antonio Pérez Delgado, TECNYBYTE, programador web, desarrollador web, STEM Racing, F1 in Schools México, CBTIS 229, ingeniería, escudería estudiantil">
-    <meta property="og:title" content="Gallos Racing | STEM Racing México — TECNYBYTE">
-    <meta property="og:description" content="Escudería mexicana de STEM Racing. Sitio web programado y desarrollado por TECNYBYTE, proyecto de José Antonio Pérez Delgado.">
+    <meta property="og:title" content="Gallos Racing 2027 | STEM Racing México — TECNYBYTE">
+    <meta property="og:description" content="Gallos Racing inicia su temporada 2027 en STEM Racing México. Mismo objetivo, nuevo equipo. Sitio desarrollado por TECNYBYTE.">
     <meta property="og:image" content="https://escuderiagallosracing.github.io/static/img/LOGO.png">
     <meta property="og:url" content="https://escuderiagallosracing.github.io/">
     <meta property="og:type" content="website">
@@ -275,139 +275,397 @@ body {
 .team-card-back p{
     color:#d4d4d8;
 }
-    </style>
+    
+/* Ajustes responsive Gallos Racing 2027 */
+html { scroll-behavior:smooth; scroll-padding-top:88px; }
+body { overflow-x:hidden; }
+img { max-width:100%; }
+.countdown-box { min-width:clamp(66px, 18vw, 110px); padding:clamp(.65rem,2vw,1rem); }
+@media (hover:none) { .glass-card:hover { transform:none; } }
+@media (max-width:640px) {
+  .hero-gradient { background-position:58% center; }
+  .mobile-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .countdown-box { min-width:68px; }
+  .countdown-box span:first-child { font-size:clamp(1.35rem,7vw,2rem); }
+  .marquee-content { gap:1.5rem; }
+  .marquee-content span { font-size:.7rem; }
+  section { scroll-margin-top:76px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+}
+
+/* === Gallos Racing 2027 · visual identity inspired by the official poster === */
+.hero-gradient{background:radial-gradient(ellipse at 75% 45%,rgba(15,0,148,.28),transparent 42%),radial-gradient(ellipse at 20% 30%,rgba(126,53,228,.14),transparent 38%),#020205;}
+.hero-circuit{opacity:.38;background:linear-gradient(130deg,transparent 0 48%,rgba(9,252,255,.12) 48.15%,transparent 48.35%),linear-gradient(40deg,transparent 0 70%,rgba(126,53,228,.13) 70.15%,transparent 70.35%);mask-image:linear-gradient(to bottom,black,transparent 90%);}
+.hero-title{text-shadow:0 0 28px rgba(9,252,255,.12);}
+.hero-poster-wrap{width:100%;max-width:590px;margin-inline:auto;position:relative;}
+.poster-frame{position:relative;padding:7px;border:1px solid rgba(9,252,255,.28);border-radius:24px;background:linear-gradient(145deg,rgba(9,252,255,.14),rgba(126,53,228,.12),rgba(15,0,148,.2));box-shadow:0 0 55px rgba(15,0,148,.22),0 20px 70px rgba(0,0,0,.6);overflow:hidden;}
+.poster-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(9,252,255,.12) 48%,transparent 62%);transform:translateX(-120%);animation:posterSweep 7s ease-in-out infinite;pointer-events:none;}
+.hero-poster{display:block;width:100%;max-height:690px;object-fit:contain;border-radius:18px;background:#000;}
+.poster-corner{position:absolute;width:74px;height:74px;border-color:#09fcff;pointer-events:none;z-index:2;}
+.poster-corner-top{top:0;right:0;border-top:2px solid;border-right:2px solid;border-radius:0 18px 0 0;}
+.poster-corner-bottom{bottom:0;left:0;border-bottom:2px solid;border-left:2px solid;border-radius:0 0 0 18px;}
+@keyframes posterSweep{0%,65%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.countdown-panel{box-shadow:0 0 35px rgba(9,252,255,.06),inset 0 0 35px rgba(126,53,228,.06);}
+.countdown-box{background:rgba(255,255,255,.025);padding:.8rem .9rem;border-radius:13px;border:1px solid rgba(9,252,255,.13);border-bottom:3px solid #7e35e4;min-width:76px;flex:1;max-width:112px;}
+.countdown-box:nth-child(even){border-bottom-color:#09fcff;}
+.countdown-box span:first-child{background:linear-gradient(100deg,#09fcff,#7e35e4);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.stem-marquee-section{padding:3.8rem 0;background:#020205;overflow:hidden;}
+.marquee-wrapper{transform:rotate(-2deg) scale(1.02);overflow:hidden;position:relative;}
+.marquee-track{background:linear-gradient(90deg,#0f0094 0%,#3513b0 45%,#087f9b 100%);padding:1.05rem 0;box-shadow:0 10px 40px rgba(126,53,228,.3);position:relative;overflow:hidden;}
+.marquee-content{display:flex;align-items:center;gap:2rem;width:max-content;white-space:nowrap;animation:stemScroll 27s linear infinite;}
+.marquee-content span{font-family:Orbitron,sans-serif;font-size:clamp(.72rem,1.2vw,.95rem);font-weight:700;letter-spacing:.25em;color:#fff;}
+.marquee-content span:nth-child(2n){color:#09fcff;font-size:1.25rem;}
+@keyframes stemScroll{to{transform:translateX(-50%)}}
+.legacy-heading{position:relative;}
+.legacy-bolt{position:absolute;top:50%;transform:translateY(-50%) rotate(-12deg);font-size:clamp(2.2rem,5vw,4.5rem);color:#09fcff;text-shadow:0 0 12px rgba(9,252,255,.75),0 0 30px rgba(126,53,228,.55);animation:boltPulse 2.8s ease-in-out infinite;}
+.legacy-bolt-left{left:2%;}.legacy-bolt-right{right:2%;color:#7e35e4;animation-delay:1.2s;}
+@keyframes boltPulse{0%,100%{opacity:.48;filter:drop-shadow(0 0 3px currentColor)}50%{opacity:1;filter:drop-shadow(0 0 13px currentColor)}}
+.sponsors-section{isolation:isolate;}
+.sponsor-glow{background:radial-gradient(ellipse at 12% 20%,rgba(126,53,228,.12),transparent 35%),radial-gradient(ellipse at 90% 65%,rgba(9,252,255,.09),transparent 38%);z-index:-1;}
+.sponsor-tier{margin:0 auto 4.5rem;max-width:1100px;}
+.tier-title{font-family:Orbitron,sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.28em;margin-bottom:1.5rem;}
+.tier-platinum{color:#d8e7ff;text-shadow:0 0 15px rgba(216,231,255,.3)}.tier-gold{color:#09fcff}.tier-silver{color:#aeb7cc}.tier-partner{color:#9d83ff;}
+.sponsor-placeholder{min-height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;border:1px dashed rgba(255,255,255,.22);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));color:#777;transition:transform .35s,border-color .35s,box-shadow .35s;}
+.sponsor-placeholder i{font-size:1.2rem;color:#09fcff;opacity:.65;}.sponsor-placeholder span{font:700 .62rem Orbitron,sans-serif;letter-spacing:.2em;}
+.sponsor-placeholder:hover{transform:translateY(-5px);border-color:rgba(9,252,255,.65);box-shadow:0 12px 35px rgba(9,252,255,.08);color:#ddd;}
+.platinum{border-color:rgba(210,230,255,.35);min-height:175px;}.gold{border-color:rgba(9,252,255,.24);}.silver{border-color:rgba(180,190,210,.23);min-height:125px;}.partner{border-color:rgba(126,53,228,.3);min-height:125px;}
+.sponsor-cta{position:relative;overflow:hidden;border:1px solid rgba(9,252,255,.25);background:linear-gradient(130deg,rgba(15,0,148,.25),rgba(126,53,228,.12),rgba(9,252,255,.06));box-shadow:0 0 55px rgba(15,0,148,.15);}
+.sponsor-cta-line{position:absolute;top:0;left:10%;width:80%;height:1px;background:linear-gradient(90deg,transparent,#09fcff,#7e35e4,transparent);}
+/* First-visit intro screen */
+.intro-loader{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(15,0,148,.22),transparent 48%),#020205;transition:opacity .65s ease,visibility .65s ease;overflow:hidden;}
+.intro-loader.is-leaving{opacity:0;visibility:hidden;pointer-events:none;}
+.loader-circuit{position:absolute;inset:8%;border:1px solid rgba(9,252,255,.12);clip-path:polygon(0 0,78% 0,100% 22%,100% 100%,22% 100%,0 78%);}
+.loader-content{position:relative;text-align:center;padding:2rem;}
+.loader-logo{width:76px;height:76px;object-fit:contain;margin:0 auto 1.2rem;filter:drop-shadow(0 0 18px rgba(9,252,255,.35));animation:loaderFloat 2.5s ease-in-out infinite;}
+.loader-wordmark{font:italic 800 clamp(2rem,7vw,4.5rem) Orbitron,sans-serif;letter-spacing:.08em;color:white;}
+.loader-wordmark span{background:linear-gradient(100deg,#09fcff,#7e35e4);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.loader-subtitle{font:600 clamp(.58rem,1.6vw,.82rem) Orbitron,sans-serif;letter-spacing:.34em;color:#a9a9b7;margin-top:.8rem;}
+.loader-progress{height:2px;width:min(260px,65vw);background:rgba(255,255,255,.12);margin:2rem auto 1rem;overflow:hidden;}
+.loader-progress span{display:block;height:100%;width:35%;background:linear-gradient(90deg,#0f0094,#7e35e4,#09fcff);animation:loaderProgress 1.8s ease-in-out infinite;}
+.loader-skip{font:600 .58rem Orbitron,sans-serif;letter-spacing:.2em;color:#777;padding:.5rem 1rem;}
+@keyframes loaderProgress{from{transform:translateX(-110%)}to{transform:translateX(330%)}}
+@keyframes loaderFloat{50%{transform:translateY(-7px)}}
+@media(max-width:640px){.hero-poster-wrap{max-width:390px}.hero-poster{max-height:540px}.legacy-bolt-left{left:-1%;}.legacy-bolt-right{right:-1%;}.legacy-bolt{font-size:1.8rem;}.sponsor-placeholder{min-height:112px}.platinum{min-height:135px}.silver,.partner{min-height:105px}.stem-marquee-section{padding:2.6rem 0}}
+@media(prefers-reduced-motion:reduce){.poster-frame::after,.marquee-content,.legacy-bolt,.loader-logo,.loader-progress span{animation:none!important}.intro-loader{transition:none}}
+
+
+/* HERO 3D — PIT DISPLAY GALLos RACING */
+.pit-hero-shell {
+    position: relative;
+    min-width: 0;
+    isolation: isolate;
+}
+.pit-hero-shell::before {
+    content: "";
+    position: absolute;
+    inset: 8% 3%;
+    z-index: -1;
+    background: radial-gradient(ellipse at 50% 48%, rgba(9,252,255,.13), transparent 55%),
+                radial-gradient(ellipse at 75% 75%, rgba(126,53,228,.18), transparent 48%);
+    filter: blur(22px);
+}
+.pit-hero-frame {
+    position: relative;
+    min-height: clamp(390px, 54vw, 660px);
+    border: 1px solid rgba(9,252,255,.24);
+    border-radius: 1.4rem;
+    overflow: hidden;
+    background:
+      linear-gradient(rgba(9,252,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(9,252,255,.045) 1px, transparent 1px),
+      radial-gradient(ellipse at 50% 55%, rgba(15,0,148,.26), transparent 62%),
+      linear-gradient(145deg, #090912, #030306 68%);
+    background-size: 42px 42px, 42px 42px, auto, auto;
+    box-shadow: 0 28px 90px rgba(0,0,0,.55), inset 0 0 50px rgba(9,252,255,.035);
+}
+.pit-hero-frame::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(255,255,255,.055);
+    border-radius: 1rem;
+    pointer-events: none;
+}
+.pit-model {
+    width: 100%;
+    height: clamp(390px, 54vw, 660px);
+    display: block;
+    --poster-color: transparent;
+    --progress-bar-color: #09fcff;
+    --progress-bar-height: 3px;
+    background: transparent;
+    outline: none;
+}
+.pit-model::part(default-progress-bar) { background: linear-gradient(90deg,#7e35e4,#09fcff); }
+.pit-model::part(default-progress-mask) { background: rgba(0,0,0,.65); }
+.pit-model::part(ar-button) { display: none; }
+.pit-model::part(default-prompt) { color: #09fcff; }
+.pit-hud {
+    position: absolute;
+    z-index: 3;
+    left: 1.2rem;
+    right: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    pointer-events: none;
+}
+.pit-hud-top { top: 1.15rem; }
+.pit-hud-bottom { bottom: 1.15rem; align-items: end; }
+.pit-hud > * { pointer-events: auto; }
+.pit-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .55rem .8rem;
+    border: 1px solid rgba(9,252,255,.22);
+    border-radius: 999px;
+    background: rgba(0,0,0,.62);
+    backdrop-filter: blur(14px);
+    color: #d8fbff;
+    font: 600 9px/1 'Orbitron',sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+.pit-live-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #09fcff; box-shadow: 0 0 12px #09fcff;
+    animation: pitPulse 1.8s ease-in-out infinite;
+}
+@keyframes pitPulse { 50% { opacity: .35; transform: scale(.75); } }
+.pit-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .55rem;
+}
+.pit-control-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    min-height: 42px;
+    padding: .72rem .95rem;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 999px;
+    color: #e5e7eb;
+    background: rgba(5,5,12,.82);
+    font: 600 9px/1 'Orbitron',sans-serif;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    transition: .25s ease;
+    cursor: pointer;
+}
+.pit-control-btn:hover, .pit-control-btn[aria-pressed="true"] {
+    border-color: rgba(9,252,255,.7);
+    color: #09fcff;
+    box-shadow: 0 0 24px rgba(9,252,255,.13);
+    background: rgba(9,252,255,.07);
+}
+.pit-control-btn:focus-visible { outline: 2px solid #09fcff; outline-offset: 3px; }
+.pit-photo-strip {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: .65rem;
+    margin-top: .8rem;
+}
+.pit-photo {
+    position: relative;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: .7rem;
+    background: #080810;
+    cursor: pointer;
+}
+.pit-photo img { width:100%; height:100%; object-fit:cover; opacity:.72; transition: transform .35s ease, opacity .35s ease; }
+.pit-photo:hover img, .pit-photo:focus-visible img { transform:scale(1.06); opacity:1; }
+.pit-photo[aria-pressed="true"] { border-color:#09fcff; box-shadow:0 0 0 1px #09fcff, 0 0 20px rgba(9,252,255,.15); }
+.pit-photo:focus-visible { outline:2px solid #09fcff; outline-offset:3px; }
+.pit-photo-label {
+    position:absolute; left:.5rem; bottom:.45rem;
+    color:white; font:600 8px 'Orbitron',sans-serif;
+    letter-spacing:.1em; text-shadow:0 2px 8px #000;
+}
+.pit-model-note {
+    display:flex; align-items:center; justify-content:space-between; gap:1rem;
+    margin-top:.8rem; color:#71717a; font-size:10px; letter-spacing:.12em; text-transform:uppercase;
+}
+.pit-model-note strong { color:#09fcff; font-weight:600; }
+@media (max-width: 640px) {
+    .pit-hero-frame { min-height: 390px; border-radius:1rem; }
+    .pit-model { height:390px; }
+    .pit-hud { left:.8rem; right:.8rem; }
+    .pit-hud-top { top:.8rem; }
+    .pit-hud-bottom { bottom:.8rem; }
+    .pit-tag { font-size:8px; padding:.5rem .65rem; letter-spacing:.1em; }
+    .pit-photo-strip { gap:.4rem; }
+    .pit-photo-label { font-size:6px; left:.3rem; bottom:.3rem; }
+    .pit-control-btn { min-height:40px; padding:.65rem .75rem; font-size:8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pit-live-dot { animation:none; }
+    .pit-photo img, .pit-control-btn { transition:none; }
+}
+
+
+/* GRA1 legacy archive: photography, video and technical editorial layout */
+.gra1-video-shell,.gra1-legacy-panel{border:1px solid rgba(255,255,255,.09);border-radius:1.15rem;overflow:hidden;background:linear-gradient(145deg,rgba(13,13,25,.96),rgba(3,3,8,.96));box-shadow:0 24px 70px rgba(0,0,0,.32)}
+.gra1-video-head,.gra1-video-caption{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 1.1rem;color:#9ca3af;font:600 9px 'Orbitron',sans-serif;letter-spacing:.15em;text-transform:uppercase}
+.gra1-video-head{border-bottom:1px solid rgba(255,255,255,.07);color:#d1d5db}.gra1-video-caption{border-top:1px solid rgba(255,255,255,.07);font:500 9px sans-serif;letter-spacing:.12em}
+.gra1-video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:contain}
+.gra1-legacy-panel{padding:clamp(1.5rem,4vw,3rem);display:flex;flex-direction:column;justify-content:center}
+.gra1-stat{font:800 clamp(5rem,10vw,8rem)/.95 'Orbitron',sans-serif;letter-spacing:-.08em;color:#09fcff;text-shadow:0 0 35px rgba(9,252,255,.2)}.gra1-stat span{font-size:.45em;color:#7e35e4;letter-spacing:0}
+.gra1-gallery-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.8rem}
+.gra1-gallery-card{position:relative;min-width:0;aspect-ratio:4/3;border:1px solid rgba(255,255,255,.1);border-radius:.85rem;overflow:hidden;background:radial-gradient(ellipse at center,rgba(20,30,75,.45),#050509 75%);display:flex;align-items:center;justify-content:center}
+.gra1-gallery-card img{width:100%;height:100%;object-fit:contain;padding:.35rem;transition:transform .45s ease,filter .45s ease;filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))}
+.gra1-gallery-card:hover img{transform:scale(1.08);filter:drop-shadow(0 0 18px rgba(9,252,255,.2))}
+.gra1-gallery-card span{position:absolute;left:.65rem;bottom:.6rem;right:2rem;color:#f3f4f6;font:600 8px 'Orbitron',sans-serif;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 2px 8px #000}
+.gra1-gallery-card>i{position:absolute;right:.65rem;bottom:.6rem;color:#09fcff;font-size:10px}
+@media(max-width:900px){.gra1-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.gra1-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.gra1-video-head,.gra1-video-caption{font-size:7px;padding:.75rem}.gra1-gallery-card span{font-size:7px;left:.45rem;bottom:.45rem}.gra1-stat{font-size:5.5rem}}
+@media(prefers-reduced-motion:reduce){.gra1-gallery-card img{transition:none}}
+
+
+/* Header 2027: navegación técnica, compacta y adaptable */
+.gr-nav{background:rgba(3,3,8,.78)!important;border-bottom:1px solid rgba(9,252,255,.12)!important;backdrop-filter:blur(22px) saturate(145%)!important;-webkit-backdrop-filter:blur(22px) saturate(145%)!important;transition:background .3s,border-color .3s}
+.gr-nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(126,53,228,.8),rgba(9,252,255,.85),transparent);opacity:.65}
+.gr-nav-inner{max-width:1500px!important;height:76px!important}
+.gr-brand-mark{width:42px!important;height:42px!important;border-radius:13px!important;background:linear-gradient(145deg,rgba(126,53,228,.16),rgba(9,252,255,.08))!important;border:1px solid rgba(9,252,255,.22)!important;box-shadow:0 0 22px rgba(9,252,255,.08)}
+.gr-brand-name{font-size:clamp(.9rem,1.4vw,1.08rem)!important;letter-spacing:.09em!important}
+.gr-nav-links{gap:clamp(.65rem,1.25vw,1.2rem)!important}
+.gr-nav-links .navlink{position:relative;padding:.65rem .1rem;color:#a6a6b5;font:600 9px 'Orbitron',sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:color .25s}
+.gr-nav-links .navlink:hover,.gr-nav-links .navlink:focus-visible{color:#09fcff}
+.gr-nav-links .navlink::after{content:"";position:absolute;left:0;right:100%;bottom:.22rem;height:1px;background:linear-gradient(90deg,#7e35e4,#09fcff);transition:right .25s}
+.gr-nav-links .navlink:hover::after,.gr-nav-links .navlink:focus-visible::after{right:0}
+.gr-nav-cta{border:1px solid rgba(9,252,255,.28)!important;background:linear-gradient(120deg,rgba(126,53,228,.16),rgba(9,252,255,.07))!important;box-shadow:inset 0 0 18px rgba(9,252,255,.035);font:700 9px 'Orbitron',sans-serif!important;letter-spacing:.12em}
+.gr-menu-toggle{width:44px;height:44px;border:1px solid rgba(9,252,255,.25);border-radius:13px;background:rgba(9,252,255,.06);display:grid;place-items:center;font-size:1.1rem!important}
+.gr-mobile-menu{padding:6.5rem 1.5rem 2rem;align-items:stretch!important;justify-content:flex-start!important;gap:.35rem!important;background:radial-gradient(ellipse at 85% 5%,rgba(126,53,228,.18),transparent 36%),rgba(2,2,7,.97)!important}
+.gr-mobile-menu .mobile-menu-kicker{font:600 9px 'Orbitron',sans-serif;letter-spacing:.28em;color:#09fcff;text-align:center;margin-bottom:1rem}
+.gr-mobile-menu a{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.1rem;border:1px solid rgba(255,255,255,.07);border-radius:13px;background:rgba(255,255,255,.025);font:600 11px 'Orbitron',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e5e7eb}
+.gr-mobile-menu a::after{content:'↗';color:#09fcff;font:14px Inter,sans-serif}
+.gr-mobile-menu a:hover{border-color:rgba(9,252,255,.35);background:rgba(9,252,255,.06)}
+@media(max-width:1100px){.gr-nav-links{gap:.7rem!important}.gr-nav-links .navlink{font-size:8px;letter-spacing:.07em}}
+@media(max-width:640px){.gr-nav-inner{height:68px!important}.gr-brand-mark{width:38px!important;height:38px!important}.gr-mobile-menu{padding-top:5.8rem}}
+
+</style>
     <meta name="author" content="José Antonio Pérez Delgado — TECNYBYTE">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://escuderiagallosracing.github.io/">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://escuderiagallosracing.github.io/#website","url":"https://escuderiagallosracing.github.io/","name":"Gallos Racing","inLanguage":"es-MX","creator":{"@id":"https://tecnybyte.github.io/#tecnybyte"},"publisher":{"@id":"https://escuderiagallosracing.github.io/#team"}},{"@type":"Organization","@id":"https://escuderiagallosracing.github.io/#team","name":"Gallos Racing","url":"https://escuderiagallosracing.github.io/","description":"Escudería estudiantil mexicana participante en STEM Racing.","location":{"@type":"Place","name":"Tehuacán, Puebla, México"},"member":{"@id":"https://tecnybyte.github.io/perfil-jose-antonio-perez-delgado.html#person"}},{"@type":"Organization","@id":"https://tecnybyte.github.io/#tecnybyte","name":"TECNYBYTE","url":"https://tecnybyte.github.io/","founder":{"@id":"https://tecnybyte.github.io/perfil-jose-antonio-perez-delgado.html#person"},"sameAs":["https://github.com/tecnybyte","https://www.youtube.com/@tecnybyte"]},{"@type":"Person","@id":"https://tecnybyte.github.io/perfil-jose-antonio-perez-delgado.html#person","name":"José Antonio Pérez Delgado","url":"https://tecnybyte.github.io/perfil-jose-antonio-perez-delgado.html","jobTitle":"Programador web y líder de equipo","memberOf":{"@id":"https://escuderiagallosracing.github.io/#team"},"worksFor":{"@id":"https://tecnybyte.github.io/#tecnybyte"},"sameAs":["https://tecnybyte.github.io/","https://github.com/tecnybyte","https://www.youtube.com/@tecnybyte"],"knowsAbout":["Desarrollo web","Programación","STEM Racing","Ingeniería","Diseño y manufactura"]}]}</script>
-</head>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://escuderiagallosracing.github.io/#website","url":"https://escuderiagallosracing.github.io/","name":"Gallos Racing","inLanguage":"es-MX","creator":{"@id":"https://tecnybyte.github.io/#tecnybyte"},"publisher":{"@id":"https://escuderiagallosracing.github.io/#team"}},{"@type":"Organization","@id":"https://escuderiagallosracing.github.io/#team","name":"Gallos Racing","url":"https://escuderiagallosracing.github.io/","description":"Escudería estudiantil mexicana participante en STEM Racing.","location":{"@type":"Place","name":"Tehuacán, Puebla, México"},"member":{"@id":"https://tecnybyte.github.io/perfil-jose-antonio-perez-delgado.html#person"}},{"@type":"Organization","@id":"https://tecnybyte.github.io/#tecnybyte","name":"TECNYBYTE","url":"https://tecnybyte.github.io/","founder":{"@id":"https://tecnybyte.github.io/perfil-jose-antonio-perez-delgado.html#person"},"sameAs":["https://github.com/tecnybyte","https://www.youtube.com/@tecnybyte"]},{"@type":"Person","@id":"https://tecnybyte.github.io/perfil-jose-antonio-perez-delgado.html#person","name":"José Antonio Pérez Delgado","url":"https://tecnybyte.github.io/perfil-jose-antonio-perez-delgado.html","jobTitle":"Mentor y desarrollador web de Gallos Racing","memberOf":{"@id":"https://escuderiagallosracing.github.io/#team"},"worksFor":{"@id":"https://tecnybyte.github.io/#tecnybyte"},"sameAs":["https://tecnybyte.github.io/","https://github.com/tecnybyte","https://www.youtube.com/@tecnybyte"],"knowsAbout":["Desarrollo web","Programación","Mentoría STEM","STEM Racing","Ingeniería","Diseño y manufactura"]}]}</script>
+    <script type="module" src="https://unpkg.com/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
 
-<body>
+<style>
+/* GRA1: discourage casual image/model saving; this is not DRM. */
+.gra1-model, .gra1-model *, .gra1-hero-frame img {
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;
+}
+.gra1-model { -webkit-user-drag: none; }
+.gra1-hero-frame img { -webkit-user-drag: none; pointer-events: none; }
+</style>
+\n</head>
+<body><div id="intro-loader" class="intro-loader" aria-label="Gallos Racing, una nueva generación" role="status"><div class="loader-circuit"></div><div class="loader-content"><img src="static/img/LOGO.png" alt="" class="loader-logo"><p class="loader-wordmark">GALLOS <span>RACING</span></p><p class="loader-subtitle">UNA NUEVA GENERACIÓN</p><div class="loader-progress"><span></span></div><button type="button" class="loader-skip" onclick="dismissIntro(true)">ENTRAR AL SITIO</button></div></div><div id="progress-bar"></div><nav class="gr-nav fixed w-full z-50">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="gr-nav-inner flex justify-between items-center">
+  <a href="#inicio" class="flex items-center" aria-label="Gallos Racing inicio"><div class="gr-brand-mark w-12 h-12 mr-3 flex items-center justify-center bg-white/5 rounded-xl border border-white/10 p-1"><img src="static/img/LOGO.png" alt="Logotipo Gallos Racing" class="max-h-full max-w-full object-contain"></div><span class="gr-brand-name text-xl font-orbitron font-bold tracking-tighter">GALLOS <span class="text-gradient">RACING</span><small class="block text-[7px] tracking-[.28em] text-gray-500 font-semibold mt-0.5">STEM RACING · 2027</small></span></a>
+  <div class="gr-nav-links hidden lg:flex items-center"><a href="#inicio" class="navlink">Inicio</a><a href="#esencia" class="navlink">Proyecto</a><a href="#logro" class="navlink">Logro 2026</a><a href="#gra1-legacy" class="navlink">GRA1</a><a href="#alineacion" class="navlink">Alineación</a><a href="#calendario" class="navlink">Calendario</a><a href="#patrocinadores" class="navlink">Patrocinios</a><a href="#beneficios" class="navlink">Beneficios</a><a href="historia.html" class="navlink">Historia</a><a href="https://www.instagram.com/gallos229_racingteam" target="_blank" rel="noopener" class="gr-nav-cta px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition"><i class="fab fa-instagram mr-2 text-[#09fcff]"></i>Instagram</a></div>
+  <button type="button" class="gr-menu-toggle lg:hidden text-white text-2xl p-2" aria-label="Abrir menú" aria-expanded="false" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+ </div></div></nav>
+<div id="mobile-menu" class="gr-mobile-menu hidden fixed inset-0 z-[60] bg-black/95 backdrop-blur-2xl flex flex-col text-xl font-orbitron"><p class="mobile-menu-kicker">GALLOS RACING · NAVEGACIÓN 2027</p><a href="#inicio" onclick="toggleMenu()">Inicio</a><a href="#esencia" onclick="toggleMenu()">Proyecto</a><a href="#logro" onclick="toggleMenu()">Logro 2026</a><a href="#gra1-legacy" onclick="toggleMenu()">GRA1</a><a href="#alineacion" onclick="toggleMenu()">Alineación</a><a href="#calendario" onclick="toggleMenu()">Calendario</a><a href="#patrocinadores" onclick="toggleMenu()">Patrocinios</a><a href="#beneficios" onclick="toggleMenu()">Beneficios</a><a href="historia.html">Historia</a><a href="https://www.instagram.com/gallos229_racingteam" target="_blank" rel="noopener">Instagram</a><button onclick="toggleMenu()" class="absolute top-5 right-5 text-2xl w-11 h-11 rounded-xl border border-white/10 bg-white/5" aria-label="Cerrar menú"><i class="fas fa-times"></i></button></div><section id="inicio" class="relative min-h-screen flex items-center justify-center pt-28 pb-12 overflow-hidden bg-[#030307]">
+ <div class="hero-circuit absolute inset-0 pointer-events-none"></div>
+ <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 78% 42%,rgba(9,252,255,.08),transparent 38%),radial-gradient(ellipse at 25% 70%,rgba(126,53,228,.10),transparent 42%),linear-gradient(180deg,rgba(0,0,0,.1),#000 96%)"></div>
+ <div class="relative z-10 max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10 w-full grid grid-cols-1 lg:grid-cols-[.78fr_1.22fr] gap-8 xl:gap-12 items-center">
+  <div class="text-center lg:text-left order-2 lg:order-1 py-4">
+   <p class="text-[#09fcff] font-orbitron text-[10px] md:text-xs mb-5 tracking-[.32em] uppercase">Tehuacán, Puebla, México · STEM Racing México</p>
+   <h1 class="hero-title text-5xl sm:text-6xl md:text-7xl xl:text-[5.5rem] font-orbitron font-bold italic tracking-tighter leading-[.92]">GALLOS <span class="text-gradient">RACING</span></h1>
+   <div class="inline-flex items-center gap-2 border border-[#09fcff]/40 bg-black/55 rounded-full px-4 py-2 mt-6 mb-6 text-[10px] tracking-[.25em] font-orbitron"><span class="w-2 h-2 rounded-full bg-[#09fcff] animate-pulse"></span>TEMPORADA 2027</div>
+   <h2 class="font-orbitron text-xl sm:text-2xl md:text-3xl font-bold italic mb-3">Mismo objetivo. <span class="text-gradient">Nuevo equipo.</span></h2>
+   <p class="text-gray-400 max-w-xl mx-auto lg:mx-0 mb-7 text-sm md:text-base leading-relaxed">Una nueva generación, el mismo compromiso con la ingeniería, la innovación y la competencia.</p>
+   <div class="mb-7 reveal max-w-2xl mx-auto lg:mx-0 rounded-2xl border border-[#09fcff]/20 bg-black/60 backdrop-blur-md p-5 sm:p-6 countdown-panel">
+    <div class="phase-signal flex items-center justify-center lg:justify-start gap-2 mb-3"><span class="w-2 h-2 rounded-full bg-[#09fcff] animate-pulse"></span><p id="phase-label" class="font-orbitron text-[10px] sm:text-xs tracking-[.18em] text-[#09fcff] uppercase" aria-live="polite">Estamos analizando los reglamentos</p></div>
+    <p id="next-event" class="text-gray-400 text-xs sm:text-sm mb-5">Siguiente fecha: publicación de reglamentos · 21 de diciembre de 2026</p>
+    <div id="countdown" class="flex flex-wrap justify-center lg:justify-start gap-2 sm:gap-3 font-orbitron" aria-label="Cuenta regresiva a la siguiente etapa">
+     <div class="countdown-box"><span id="days" class="block text-3xl md:text-4xl font-bold">00</span><span class="text-[9px] uppercase tracking-widest text-gray-500">Días</span></div>
+     <div class="countdown-box"><span id="hours" class="block text-3xl md:text-4xl font-bold">00</span><span class="text-[9px] uppercase tracking-widest text-gray-500">Horas</span></div>
+     <div class="countdown-box"><span id="minutes" class="block text-3xl md:text-4xl font-bold">00</span><span class="text-[9px] uppercase tracking-widest text-gray-500">Minutos</span></div>
+     <div class="countdown-box"><span id="seconds" class="block text-3xl md:text-4xl font-bold">00</span><span class="text-[9px] uppercase tracking-widest text-gray-500">Segundos</span></div>
+    </div><p id="phase-detail" class="text-gray-500 text-[11px] mt-5">Cada etapa nos acerca a la pista.</p>
+   </div>
+   <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+    <a href="#calendario" class="btn-gradient px-7 py-4 rounded-full text-xs font-bold tracking-[.16em] uppercase"><i class="fa-solid fa-flag-checkered mr-2"></i>Ver calendario 2027</a>
+    <a href="historia.html" class="bg-white/5 border border-white/10 px-7 py-4 rounded-full text-xs font-bold tracking-[.16em] uppercase hover:border-[#09fcff]/50 transition"><i class="fa-solid fa-book-open mr-2"></i>Nuestra historia</a>
+   </div>
+   <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-[9px] tracking-[.2em] uppercase text-gray-600 font-orbitron">
+    <span><i class="fa-solid fa-crosshairs text-[#09fcff] mr-2"></i>Precisión</span>
+    <span><i class="fa-solid fa-gears text-[#7e35e4] mr-2"></i>Ingeniería</span>
+    <span><i class="fa-solid fa-gauge-high text-[#09fcff] mr-2"></i>Competición</span>
+   </div>
+  </div>
 
-    <div id="progress-bar"></div>
-
-    <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-xl border-b border-white/5">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <div class="flex items-center">
-                    <div class="w-12 h-12 mr-3 flex items-center justify-center bg-white/5 rounded-xl border border-white/10 p-1">
-                        <img src="static/img/LOGO.png" alt="Logo" class="max-h-full max-w-full object-contain">
-                    </div>
-                    <span class="text-xl font-orbitron font-bold tracking-tighter hidden sm:block">
-                        GALLOS <span class="text-gradient">RACING</span>
-                    </span>
-                </div>
-                <div class="hidden md:flex space-x-8 items-center">
-                    <a href="#inicio" class="text-xs font-semibold uppercase tracking-widest hover:text-[#09fcff] transition-colors">Inicio</a>
-                    <a href="#equipo" class="text-xs font-semibold uppercase tracking-widest hover:text-[#09fcff] transition-colors">Equipo</a>
-                    <a href="#ingenieria" class="text-xs font-semibold uppercase tracking-widest hover:text-[#09fcff] transition-colors">Ingeniería</a>
-                    <a href="#galeria" class="text-xs font-semibold uppercase tracking-widest hover:text-[#09fcff] transition-colors">Galería</a>
-                    <a href="#patrocinadores" class="text-xs font-semibold uppercase tracking-widest hover:text-[#09fcff] transition-colors">Patrocinios</a>
-                    <a href="https://www.instagram.com/gallos229_racingteam?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="px-5 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-bold uppercase tracking-widest hover:bg-[#7e35e4]/20 hover:border-[#09fcff]/50 transition-all">
-                        <i class="fab fa-instagram mr-2 text-[#09fcff]"></i> Instagram
-                    </a>
-                </div>
-                <div class="md:hidden text-white text-2xl cursor-pointer" onclick="toggleMenu()">
-                    <i class="fas fa-bars"></i>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <div id="mobile-menu" class="hidden fixed inset-0 z-[60] bg-black/95 backdrop-blur-2xl flex flex-col items-center justify-center space-y-8 text-2xl font-orbitron">
-        <a href="#inicio" onclick="toggleMenu()" class="hover:text-[#09fcff] transition-colors">Inicio</a>
-        <a href="#equipo" onclick="toggleMenu()" class="hover:text-[#09fcff] transition-colors">Equipo</a>
-        <a href="#ingenieria" onclick="toggleMenu()" class="hover:text-[#09fcff] transition-colors">Ingeniería</a>
-        <a href="#galeria" onclick="toggleMenu()" class="hover:text-[#09fcff] transition-colors">Galería</a>
-        <a href="#patrocinadores" onclick="toggleMenu()" class="hover:text-[#09fcff] transition-colors">Patrocinios</a>
-        <a href="https://www.instagram.com/gallos229_racingteam?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="text-[#09fcff]"><i class="fab fa-instagram mr-2"></i>INSTAGRAM</a>
-        <button onclick="toggleMenu()" class="absolute top-8 right-8 text-white"><i class="fas fa-times"></i></button>
+  <div class="pit-hero-shell order-1 lg:order-2 reveal">
+   <div class="flex items-center justify-between gap-3 mb-3 px-1">
+    <div><p class="font-orbitron text-[9px] tracking-[.28em] text-[#09fcff] uppercase">Gallos Racing · Legacy engineering</p><h2 class="font-orbitron text-lg sm:text-xl font-bold tracking-wide mt-1">GRA1 / THE MACHINE</h2></div>
+    <span class="hidden sm:inline-flex items-center gap-2 text-[9px] text-gray-500 tracking-[.16em] uppercase"><i class="fa-solid fa-cube text-[#7e35e4]"></i>Modelo 3D · 2026</span>
+   </div>
+   <div class="pit-hero-frame gra1-hero-frame">
+    <div class="pit-hud pit-hud-top">
+     <span class="pit-tag"><span class="pit-live-dot"></span>Modelo interactivo</span>
+     <span class="pit-tag"><i class="fa-solid fa-shield-halved text-[#09fcff]"></i> GRA1 / LEGACY</span>
     </div>
-
-    <section id="inicio" class="hero-gradient min-h-screen flex items-center justify-center relative pt-20">
-        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/40 to-black"></div>
-        <div class="relative z-10 text-center px-4 w-full max-w-5xl">
-            <h2 class="text-[#09fcff] font-orbitron text-sm md:text-lg mb-4 tracking-[0.5em] uppercase animate-pulse">Tehuacán, Puebla, México</h2>
-            <h1 class="text-5xl md:text-9xl font-orbitron font-bold mb-8 italic tracking-tighter leading-none">GALLOS <span class="text-gradient">RACING</span></h1>
-            
-            <div class="mb-12 reveal">
-                <p class="font-orbitron text-xs tracking-[0.4em] mb-6 text-gray-400 uppercase">Tiempo restante para la competencia</p>
-                <div id="countdown" class="flex flex-wrap justify-center gap-4 md:gap-8 font-orbitron">
-                    <div class="countdown-box border-b-4 border-b-[#7e35e4]">
-                        <span id="days" class="block text-3xl md:text-5xl font-bold">00</span>
-                        <span class="text-[10px] uppercase tracking-widest text-gray-500">Días</span>
-                    </div>
-                    <div class="countdown-box border-b-4 border-b-[#09fcff]">
-                        <span id="hours" class="block text-3xl md:text-5xl font-bold">00</span>
-                        <span class="text-[10px] uppercase tracking-widest text-gray-500">Horas</span>
-                    </div>
-                    <div class="countdown-box border-b-4 border-b-[#7e35e4]">
-                        <span id="minutes" class="block text-3xl md:text-5xl font-bold">00</span>
-                        <span class="text-[10px] uppercase tracking-widest text-gray-500">Minutos</span>
-                    </div>
-                    <div class="countdown-box border-b-4 border-b-[#09fcff]">
-                        <span id="seconds" class="block text-3xl md:text-5xl font-bold">00</span>
-                        <span class="text-[10px] uppercase tracking-widest text-gray-500">Segundos</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex flex-col sm:flex-row gap-6 justify-center reveal" style="transition-delay: 0.2s">
-                <a href="https://www.instagram.com/gallos229_racingteam?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="btn-gradient px-12 py-5 rounded-full text-xs font-bold tracking-[0.2em] uppercase">
-                    <i class="fab fa-instagram mr-3 text-lg"></i> Seguir el progreso
-                </a>
-                <a href="#equipo" class="backdrop-blur-md bg-white/5 border border-white/10 hover:bg-white/10 hover:border-[#09fcff]/40 px-12 py-5 rounded-full transition-all text-xs font-bold tracking-[0.2em] uppercase">Conocer Equipo</a>
-            </div>
-        </div>
-    </section>
-
-    <section id="mision" class="py-32 bg-[#050505] relative overflow-hidden">
-        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_#7e35e4_0%,_transparent_70%)]"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-20 reveal">
-                <h2 class="text-4xl md:text-5xl font-orbitron font-bold">
-                    NUESTRA <span class="text-gradient">ESENCIA</span>
-                </h2>
-                <div class="w-24 h-1 bg-gradient-to-r from-[#7e35e4] to-[#09fcff] mx-auto mt-6"></div>
-                <p class="text-gray-500 mt-6 uppercase tracking-[0.3em] text-xs font-semibold">Filosofía del equipo</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-                <div class="glass-card p-10 rounded-3xl border border-[#7e35e4]/20 reveal group">
-                    <div class="mb-6"><i class="fas fa-bullseye text-3xl text-[#7e35e4]"></i></div>
-                    <h3 class="text-2xl font-orbitron font-bold mb-4 text-white">MISIÓN</h3>
-                    <p class="text-gray-400 leading-relaxed text-sm">
-                        Potenciar el talento joven mediante la integración de 
-                        <span class="text-white font-semibold">ingeniería, diseño y gestión estratégica</span>, 
-                        aplicando metodologías <span class="text-[#09fcff] font-bold">STEM</span> para desarrollar el monoplaza más eficiente de la competencia.
-                    </p>
-                </div>
-
-                <div class="glass-card p-10 rounded-3xl border border-[#09fcff]/20 reveal group" style="transition-delay: 0.2s">
-                    <div class="mb-6"><i class="fas fa-eye text-3xl text-[#09fcff]"></i></div>
-                    <h3 class="text-2xl font-orbitron font-bold mb-4 text-white">VISIÓN</h3>
-                    <p class="text-gray-400 leading-relaxed text-sm">
-                        Aspiramos a dejar un <span class="text-white font-semibold">legado de excelencia académica y profesional</span> que inspire a nuevas generaciones de estudiantes a conquistar las pistas internacionales de <span class="text-[#09fcff] font-bold">F1 in Schools</span>.
-                    </p>
-                </div>
-            </div>
-
-            <div class="mt-24 text-center reveal">
-                <div class="inline-block relative">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-[#7e35e4] to-[#09fcff] rounded-2xl blur opacity-30"></div>
-                    <div class="relative glass-card px-10 py-8 rounded-2xl border border-white/10">
-                        <p class="text-gray-400 uppercase tracking-[0.3em] text-xs mb-4">Nuestro lema</p>
-                        <h3 class="text-xl md:text-2xl font-orbitron font-bold italic text-white">
-                            "UN PASO POR DELANTE DE LOS DEMÁS"
-                        </h3>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <section id="particles-speed" class="relative py-32 bg-black overflow-hidden min-h-screen flex items-center">
-        <canvas id="speedCanvas"></canvas>
+    <model-viewer id="pitDisplayModel"
+      class="pit-model gra1-model"
+      src="./static/models/gra1-generacion-2026.glb"
+      alt="Modelo tridimensional del monoplaza GRA1 de Gallos Racing, generación 2026"
+      poster="./static/img/gra1-legacy/gra1-tres-cuartos-izquierda.webp"
+      camera-controls
+      touch-action="pan-y"
+      interaction-prompt="none"
+      auto-rotate
+      auto-rotate-delay="900"
+      rotation-per-second="7deg"
+      camera-orbit="32deg 72deg 115%"
+      field-of-view="30deg"
+      shadow-intensity="1.2"
+      shadow-softness="0.9"
+      exposure="1.15"
+      environment-image="neutral"
+      loading="eager"
+      reveal="auto"
+      disable-tap>
+      <div slot="poster" class="w-full h-full flex flex-col items-center justify-center gap-3 text-center p-8">
+       <i class="fa-solid fa-car-side text-4xl text-[#09fcff]"></i>
+       <span class="font-orbitron text-xs tracking-[.2em] text-white">CARGANDO GRA1</span>
+       <span class="text-xs text-gray-500">Preparando el monoplaza de la generación 2026</span>
+      </div>
+     </model-viewer>
+    <div class="pit-hud pit-hud-bottom">
+     <span class="pit-tag"><i class="fa-solid fa-hand-pointer text-[#09fcff]"></i> Arrastra para rotar · Pellizca para zoom</span>
+     <span class="pit-tag hidden sm:inline-flex">4/4 · 2026</span>
+    </div>
+   </div>
+   <div class="pit-controls mt-3">
+    <button type="button" id="pitExploreBtn" class="pit-control-btn" aria-pressed="false"><i class="fa-solid fa-hand-pointer"></i> Explorar GRA1</button>
+    <button type="button" id="pitTourBtn" class="pit-control-btn" aria-pressed="true"><i class="fa-solid fa-play"></i> Recorrido automático</button>
+    <button type="button" id="pitResetBtn" class="pit-control-btn"><i class="fa-solid fa-arrows-rotate"></i> Restablecer vista</button>
+   </div>
+   <div class="pit-photo-strip" aria-label="Vistas de referencia del GRA1">
+    <button type="button" class="pit-photo" data-pit-view="front" aria-label="Vista frontal del GRA1" aria-pressed="true"><img src="./static/img/gra1-legacy/gra1-tres-cuartos-izquierda.webp" alt="GRA1, vista frontal tres cuartos" loading="lazy"><span class="pit-photo-label">3/4 FRONTAL</span></button>
+    <button type="button" class="pit-photo" data-pit-view="side" aria-label="Vista lateral del GRA1" aria-pressed="false"><img src="./static/img/gra1-legacy/gra1-lateral.webp" alt="GRA1, vista lateral" loading="lazy"><span class="pit-photo-label">LATERAL</span></button>
+    <button type="button" class="pit-photo" data-pit-view="top" aria-label="Vista superior del GRA1" aria-pressed="false"><img src="./static/img/gra1-legacy/gra1-vista-superior-frontal.webp" alt="GRA1, vista superior" loading="lazy"><span class="pit-photo-label">SUPERIOR</span></button>
+    <button type="button" class="pit-photo" data-pit-view="side2" aria-label="Vista posterior del GRA1" aria-pressed="false"><img src="./static/img/gra1-legacy/gra1-posterior.webp" alt="GRA1, vista posterior" loading="lazy"><span class="pit-photo-label">POSTERIOR</span></button>
+   </div>
+   <div class="pit-model-note"><span><strong>GRA1</strong> · Monoplaza de la generación 2026</span><span>4/4 carreras ganadas · Tec de Monterrey, campus Puebla</span></div>
+  </div>
+ </div>
+</section><section id="esencia" class="py-24 md:py-32 bg-[#050505] relative overflow-hidden"><div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_#7e35e4_0%,_transparent_70%)]"></div><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+ <div class="text-center mb-16 reveal"><h2 class="text-4xl md:text-5xl font-orbitron font-bold">NUESTRA <span class="text-gradient">ESENCIA</span></h2><div class="w-24 h-1 bg-gradient-to-r from-[#7e35e4] to-[#09fcff] mx-auto mt-6"></div><p class="text-gray-500 mt-6 uppercase tracking-[.3em] text-xs font-semibold">Una identidad que trasciende generaciones</p></div>
+ <div class="grid grid-cols-1 md:grid-cols-2 gap-8"><article class="glass-card p-8 md:p-10 rounded-3xl border border-[#7e35e4]/20 reveal"><i class="fas fa-bullseye text-3xl text-[#7e35e4] mb-6"></i><h3 class="text-2xl font-orbitron font-bold mb-4">MISIÓN</h3><p class="text-gray-400 leading-relaxed text-sm">Potenciar el talento joven mediante la integración de <strong class="text-white">ingeniería, diseño y gestión estratégica</strong>, aplicando metodologías <strong class="text-[#09fcff]">STEM</strong> para desarrollar soluciones eficientes dentro de la competencia.</p></article>
+ <article class="glass-card p-8 md:p-10 rounded-3xl border border-[#09fcff]/20 reveal"><i class="fas fa-eye text-3xl text-[#09fcff] mb-6"></i><h3 class="text-2xl font-orbitron font-bold mb-4">VISIÓN</h3><p class="text-gray-400 leading-relaxed text-sm">Construir un <strong class="text-white">legado de excelencia académica y profesional</strong> que inspire a nuevas generaciones de estudiantes a conquistar nuevos desafíos en STEM Racing.</p></article></div>
+ <div class="mt-16 text-center reveal"><div class="inline-block glass-card px-8 md:px-10 py-7 rounded-2xl"><p class="text-gray-400 uppercase tracking-[.3em] text-xs mb-4">Nuestro lema</p><h3 class="text-lg md:text-2xl font-orbitron font-bold italic">“UN PASO POR DELANTE DE LOS DEMÁS”</h3></div></div></div></section><section class="stem-marquee-section" aria-label="Ciencia, tecnología, ingeniería y matemáticas"><div class="marquee-wrapper"><div class="marquee-track"><div class="marquee-content"><span>MATEMÁTICAS</span><span>///</span><span>CIENCIA</span><span>///</span><span>TECNOLOGÍA</span><span>///</span><span>INGENIERÍA</span><span>///</span><span>MATEMÁTICAS</span><span>///</span><span>CIENCIA</span><span>///</span><span>TECNOLOGÍA</span><span>///</span><span>INGENIERÍA</span><span>///</span></div></div></div></section><section id="logro" class="relative py-32 bg-black overflow-hidden min-h-screen flex items-center">
+        <canvas id="speedCanvas" aria-hidden="true"></canvas>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
             <div class="text-center mb-20 reveal">
@@ -415,7 +673,7 @@ body {
                     NUESTRO <span class="text-gradient">LOGRO</span>
                 </h2>
                 <div class="w-24 h-1 bg-gradient-to-r from-[#7e35e4] to-[#09fcff] mx-auto mt-6"></div>
-                <p class="text-gray-400 mt-6 uppercase tracking-[0.3em] text-xs font-semibold">Competencia Nacional DGTI BP</p>
+                <p class="text-gray-400 mt-6 uppercase tracking-[0.3em] text-xs font-semibold">Logro de la generación 2026 · Competencia Nacional DGETI-BP</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -424,11 +682,11 @@ body {
                         🥈 SEGUNDO LUGAR NACIONAL
                     </h3>
                     <p class="text-gray-300 leading-relaxed mb-6">
-                         Gallos Racing obtuvo el <span class="text-[#09fcff] font-bold">segundo lugar</span> en la competencia nacional <span class="text-white font-semibold">DGTI BP</span>, destacando en áreas clave como <span class="text-white">ingeniería, diseño y trabajo en equipo</span>.
-                        Además, fuimos galardonados con el premio especial en <span class="text-[#7e35e4] font-bold font-semibold">presentación verbal</span>, reflejando nuestra capacidad para comunicar de manera efectiva nuestra visión, misión y valores en un entorno competitivo.
+                        La generación 2026 de Gallos Racing obtuvo el <span class="text-[#09fcff] font-bold">segundo lugar</span> en la competencia nacional <span class="text-white font-semibold">DGETI-BP</span>, destacando en áreas clave como <span class="text-white">ingeniería, diseño y trabajo en equipo</span>.
+                        Además, la generación fue galardonada con el premio especial en <span class="text-[#7e35e4] font-bold">presentación verbal</span>, reflejando su capacidad para comunicar de manera efectiva su visión, misión y valores en un entorno competitivo.
                     </p>
                     <p class="text-gray-400 leading-relaxed mb-8">
-                        Este logro refleja nuestro compromiso con la innovación, la excelencia técnica y el desarrollo de soluciones dentro del programa F1 in Schools.
+                        Este logro refleja el compromiso de la generación 2026 con la innovación, la excelencia técnica y el desarrollo de soluciones dentro del programa STEM Racing.
                     </p>
 
                     <div class="flex gap-8">
@@ -440,6 +698,10 @@ body {
                             <p class="text-3xl font-orbitron text-[#7e35e4] font-bold">Nacional</p>
                             <p class="text-xs uppercase text-gray-500 tracking-widest">Nivel</p>
                         </div>
+                        <div>
+                            <p class="text-3xl font-orbitron text-white font-bold">2026</p>
+                            <p class="text-xs uppercase text-gray-500 tracking-widest">Generación</p>
+                        </div>
                     </div>
                 </div>
 
@@ -447,690 +709,46 @@ body {
                     <div class="relative group">
                         <div class="absolute -inset-1 bg-gradient-to-r from-[#7e35e4] to-[#09fcff] rounded-2xl blur opacity-40 group-hover:opacity-70 transition duration-500"></div>
                         <div class="relative bg-black/60 backdrop-blur-xl border border-white/10 rounded-2xl p-4">
-                            <img src="static/img/trofeo.jpeg" alt="Trofeo Segundo Lugar" class="rounded-xl object-cover w-[300px] md:w-[400px]">
+                            <img src="static/img/trofeo.jpeg" alt="Trofeo del segundo lugar nacional obtenido por Gallos Racing, generación 2026" class="rounded-xl object-cover w-[300px] md:w-[400px]">
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-
-  <section id="equipo" class="py-32 bg-[#050505]">
-    <div class="max-w-7xl mx-auto px-4">
-
-        <div class="text-center mb-20">
-            <h2 class="text-5xl font-orbitron font-bold">
-                NUESTRA <span class="text-gradient">ALINEACIÓN</span>
-            </h2>
-
-            <div class="w-24 h-1 bg-gradient-to-r from-[#7e35e4] to-[#09fcff] mx-auto mt-6"></div>
-
-            <p class="text-gray-400 mt-6 uppercase tracking-[0.3em] text-xs">
-                Pasa el cursor sobre una tarjeta para conocer más del equipo
-            </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-   <!-- José -->
-<div class="team-card reveal">
-    <div class="team-card-inner">
-
-        <!-- CARA FRONTAL: Fondo azul translúcido con espacio para foto -->
-        <div class="team-card-front bg-blue-950/40 border border-blue-500/20 backdrop-blur-md p-6 rounded-[2rem] flex flex-col justify-center items-center">
-            
-            <!-- Contenedor de foto con tamaño e ícono de respaldo fijos -->
-            <div class="w-32 h-32 rounded-2xl mx-auto mb-6 overflow-hidden border border-blue-500/30 transform rotate-3 bg-blue-950/50 flex items-center justify-center relative">
-                <!-- Ícono de corona/silueta de respaldo (siempre presente al fondo) -->
-                <i class="fas fa-crown text-4xl text-blue-500/40 absolute z-0 drop-shadow-[0_0_10px_rgba(59,130,246,0.2)]"></i>
-                
-                <!-- Imagen real: si falla por un 404, se oculta limpiamente con opacity-0 -->
-                <img src="static/img/jose.png" alt="José Antonio Pérez Delgado, líder de equipo de Gallos Racing" class="absolute inset-0 w-full h-full object-cover transform -rotate-3 transition-all duration-300 hover:scale-110 z-10" onerror="this.style.opacity='0';">
-            </div>
-
-            <h3 class="text-2xl font-bold font-orbitron text-white">
-                José Antonio Pérez Delgado
-            </h3>
-
-            <p class="text-blue-400 uppercase tracking-[0.25em] text-xs mt-2 font-semibold">
-                Líder de Equipo
-            </p>
-        </div>
-
-        <!-- CARA TRASERA: Detalle del rol y viñetas en azul -->
-        <div class="team-card-back bg-blue-950/50 border border-blue-500/30 backdrop-blur-md p-8 rounded-[2rem] text-center flex flex-col justify-center items-center">
-            <h3 class="text-2xl font-bold mb-3 font-orbitron text-blue-400">
-                José Antonio Pérez Delgado
-            </h3>
-
-            <p class="text-gray-300 text-sm leading-relaxed mb-4">
-                José Antonio Pérez Delgado coordina el desarrollo del proyecto y la estrategia general de Gallos Racing para maximizar el rendimiento dentro de STEM Racing.
-            </p>
-
-            <ul class="text-left text-xs text-gray-300 space-y-1.5 font-sans">
-                <li class="flex items-center gap-2"><span class="text-blue-400">✔</span> Dirección del proyecto</li>
-                <li class="flex items-center gap-2"><span class="text-blue-400">✔</span> Planeación estratégica</li>
-                <li class="flex items-center gap-2"><span class="text-blue-400">✔</span> Organización del equipo</li>
-                <li class="flex items-center gap-2"><span class="text-blue-400">✔</span> Toma de decisiones</li>
-            </ul>
-        </div>
-
-    </div>
-</div>
-
-<!-- Josami -->
-<div class="team-card reveal">
-    <div class="team-card-inner">
-
-        <!-- CARA FRONTAL: Fondo cyan translúcido con espacio para foto -->
-        <div class="team-card-front bg-cyan-950/20 border border-[#09fcff]/20 backdrop-blur-md p-6 rounded-[2rem] flex flex-col justify-center items-center">
-            
-            <!-- Contenedor de foto con tamaño e ícono de respaldo fijos -->
-            <div class="w-32 h-32 rounded-2xl mx-auto mb-6 overflow-hidden border border-[#09fcff]/30 transform -rotate-3 bg-cyan-950/50 flex items-center justify-center relative">
-                <!-- Ícono de paleta de pintura/diseño de respaldo (siempre presente al fondo) -->
-                <i class="fas fa-palette text-4xl text-[#09fcff]/40 absolute z-0 drop-shadow-[0_0_10px_rgba(9,252,255,0.2)]"></i>
-                
-                <!-- Imagen real: si falla por un 404, se oculta limpiamente con opacity-0 -->
-                <img src="static/img/josa.png" alt="Josami Irais" class="absolute inset-0 w-full h-full object-cover transform rotate-3 transition-all duration-300 hover:scale-110 z-10" onerror="this.style.opacity='0';">
-            </div>
-
-            <h3 class="text-2xl font-bold font-orbitron text-white">
-                Josami Irais
-            </h3>
-
-            <p class="text-[#09fcff] uppercase tracking-[0.25em] text-xs mt-2 font-semibold">
-                Diseñadora Gráfica
-            </p>
-        </div>
-
-        <!-- CARA TRASERA: Detalle del rol y viñetas en cyan -->
-        <div class="team-card-back bg-cyan-950/40 border border-[#09fcff]/30 backdrop-blur-md p-8 rounded-[2rem] text-center flex flex-col justify-center items-center">
-            <h3 class="text-2xl font-bold mb-3 font-orbitron text-[#09fcff]">
-                Josami Irais
-            </h3>
-
-            <p class="text-gray-300 text-sm leading-relaxed mb-4">
-                Encargada de dar vida a la identidad visual, gestionando el diseño del logotipo, los uniformes, el portafolio y los elementos gráficos del stand.
-            </p>
-
-            <ul class="text-left text-xs text-gray-300 space-y-1.5 font-sans">
-                <li class="flex items-center gap-2"><span class="text-[#09fcff]">✔</span> Identidad de marca</li>
-                <li class="flex items-center gap-2"><span class="text-[#09fcff]">✔</span> Diseño de logotipo</li>
-                <li class="flex items-center gap-2"><span class="text-[#09fcff]">✔</span> Gestión de uniformes</li>
-                <li class="flex items-center gap-2"><span class="text-[#09fcff]">✔</span> Elementos del stand</li>
-            </ul>
-        </div>
-
-    </div>
-</div>
-
-<!-- Asaf -->
-<div class="team-card reveal">
-    <div class="team-card-inner">
-
-        <!-- CARA FRONTAL: Fondo morado translúcido con espacio para foto -->
-        <div class="team-card-front bg-purple-950/20 border border-purple-500/30 backdrop-blur-md p-6 rounded-[2rem] flex flex-col justify-center items-center">
-            
-            <!-- Contenedor de foto con tamaño e ícono de respaldo fijos -->
-            <div class="w-32 h-32 rounded-2xl mx-auto mb-6 overflow-hidden border border-purple-500/30 transform rotate-3 bg-purple-950/50 flex items-center justify-center relative">
-                <!-- Ícono de herramientas/ingeniería de respaldo (siempre presente al fondo) -->
-                <i class="fas fa-tools text-4xl text-purple-500/40 absolute z-0 drop-shadow-[0_0_10px_rgba(168,85,247,0.2)]"></i>
-                
-                <!-- Imagen real: si falla por un 404, se oculta limpiamente con opacity-0 -->
-                <img src="static/img/asaf.png" alt="Asaf Flores" class="absolute inset-0 w-full h-full object-cover transform -rotate-3 transition-all duration-300 hover:scale-110 z-10" onerror="this.style.opacity='0';">
-            </div>
-
-            <h3 class="text-2xl font-bold font-orbitron text-white">
-                Asaf Flores
-            </h3>
-
-            <p class="text-purple-400 uppercase tracking-[0.25em] text-xs mt-2 font-semibold">
-                Manufactura
-            </p>
-        </div>
-
-        <!-- CARA TRASERA: Detalle del rol y viñetas en morado -->
-        <div class="team-card-back bg-purple-950/40 border border-purple-500/40 backdrop-blur-md p-8 rounded-[2rem] text-center flex flex-col justify-center items-center">
-            <h3 class="text-2xl font-bold mb-3 font-orbitron text-purple-400">
-                Asaf Flores
-            </h3>
-
-            <p class="text-gray-300 text-sm leading-relaxed mb-4">
-                Líder del proceso de manufactura, encargado del mecanizado CNC, impresión 3D de componentes clave y ensamble de precisión del monoplaza.
-            </p>
-
-            <ul class="text-left text-xs text-gray-300 space-y-1.5 font-sans">
-                <li class="flex items-center gap-2"><span class="text-purple-400">✔</span> Mecanizado CNC</li>
-                <li class="flex items-center gap-2"><span class="text-purple-400">✔</span> Impresión 3D (FDM/PETG)</li>
-                <li class="flex items-center gap-2"><span class="text-purple-400">✔</span> Ensamble de precisión</li>
-                <li class="flex items-center gap-2"><span class="text-purple-400">✔</span> Control de calidad física</li>
-            </ul>
-        </div>
-
-    </div>
-</div>
-
-<!-- Sandoval -->
-<div class="team-card reveal">
-    <div class="team-card-inner">
-
-        <!-- CARA FRONTAL: Fondo azul translúcido con espacio para foto -->
-        <div class="team-card-front bg-blue-950/40 border border-blue-500/20 backdrop-blur-md p-6 rounded-[2rem] flex flex-col justify-center items-center">
-            
-            <!-- Contenedor de foto con tamaño e ícono de respaldo fijos -->
-            <div class="w-32 h-32 rounded-2xl mx-auto mb-6 overflow-hidden border border-blue-500/30 transform -rotate-3 bg-blue-950/50 flex items-center justify-center relative">
-                <!-- Ícono de finanzas/gráfica de respaldo (siempre presente al fondo) -->
-                <i class="fas fa-chart-pie text-4xl text-blue-500/40 absolute z-0 drop-shadow-[0_0_10px_rgba(59,130,246,0.2)]"></i>
-                
-                <!-- Imagen real: si falla por un 404, se oculta limpiamente con opacity-0 -->
-                <img src="static/img/sandoval.png" alt="Sandoval Salvador" class="absolute inset-0 w-full h-full object-cover transform rotate-3 transition-all duration-300 hover:scale-110 z-10" onerror="this.style.opacity='0';">
-            </div>
-
-            <h3 class="text-2xl font-bold font-orbitron text-white">
-                Sandoval Salvador
-            </h3>
-
-            <p class="text-blue-400 uppercase tracking-[0.25em] text-xs mt-2 font-semibold">
-                Finanzas
-            </p>
-        </div>
-
-        <!-- CARA TRASERA: Detalle del rol y viñetas en azul -->
-        <div class="team-card-back bg-blue-950/50 border border-blue-500/30 backdrop-blur-md p-8 rounded-[2rem] text-center flex flex-col justify-center items-center">
-            <h3 class="text-2xl font-bold mb-3 font-orbitron text-blue-400">
-                Sandoval Salvador
-            </h3>
-
-            <p class="text-gray-300 text-sm leading-relaxed mb-4">
-                Administrador del presupuesto total, encargado de los costos de materiales, control de egresos, la viabilidad financiera y el Retorno de Inversión (ROI).
-            </p>
-
-            <ul class="text-left text-xs text-gray-300 space-y-1.5 font-sans">
-                <li class="flex items-center gap-2"><span class="text-blue-400">✔</span> Gestión de presupuesto</li>
-                <li class="flex items-center gap-2"><span class="text-blue-400">✔</span> Análisis de costos de materiales</li>
-                <li class="flex items-center gap-2"><span class="text-blue-400">✔</span> Control de egresos</li>
-                <li class="flex items-center gap-2"><span class="text-blue-400">✔</span> Retorno de Inversión (ROI)</li>
-            </ul>
-        </div>
-
-    </div>
-</div>
-
-            
-<!-- Ivan -->
-<div class="team-card reveal">
-    <div class="team-card-inner">
-
-        <!-- CARA FRONTAL: Fondo cyan translúcido con espacio para foto -->
-        <div class="team-card-front bg-cyan-950/20 border border-[#09fcff]/20 backdrop-blur-md p-6 rounded-[2rem] flex flex-col justify-center items-center">
-            
-            <!-- Contenedor de foto con tamaño e ícono de respaldo fijos -->
-            <div class="w-32 h-32 rounded-2xl mx-auto mb-6 overflow-hidden border border-[#09fcff]/30 transform rotate-3 bg-cyan-950/50 flex items-center justify-center relative">
-                <!-- Ícono de megáfono/marketing de respaldo (siempre presente al fondo) -->
-                <i class="fas fa-bullhorn text-4xl text-[#09fcff]/40 absolute z-0 drop-shadow-[0_0_10px_rgba(9,252,255,0.2)]"></i>
-                
-                <!-- Imagen real: si falla por un 404, se oculta limpiamente con opacity-0 -->
-                <img src="static/img/ivan.png" alt="Ivan Jeshua" class="absolute inset-0 w-full h-full object-cover transform -rotate-3 transition-all duration-300 hover:scale-110 z-10" onerror="this.style.opacity='0';">
-            </div>
-
-            <h3 class="text-2xl font-bold font-orbitron text-white">
-                Ivan Jeshua
-            </h3>
-
-            <p class="text-[#09fcff] uppercase tracking-[0.25em] text-xs mt-2 font-semibold text-center">
-                Marketing y Patrocinios
-            </p>
-        </div>
-
-        <!-- CARA TRASERA: Detalle del rol y viñetas en cyan -->
-        <div class="team-card-back bg-cyan-950/40 border border-[#09fcff]/30 backdrop-blur-md p-8 rounded-[2rem] text-center flex flex-col justify-center items-center">
-            <h3 class="text-2xl font-bold mb-3 font-orbitron text-[#09fcff]">
-                Ivan Jeshua
-            </h3>
-
-            <p class="text-gray-300 text-sm leading-relaxed mb-4">
-                Estratega de vinculación, encargado de negociar con empresas patrocinadoras, gestionar recursos externos y coordinar el plan de marketing del equipo.
-            </p>
-
-            <ul class="text-left text-xs text-gray-300 space-y-1.5 font-sans">
-                <li class="flex items-center gap-2"><span class="text-[#09fcff]">✔</span> Alianzas comerciales</li>
-                <li class="flex items-center gap-2"><span class="text-[#09fcff]">✔</span> Negociación con patrocinadores</li>
-                <li class="flex items-center gap-2"><span class="text-[#09fcff]">✔</span> Plan de marketing digital</li>
-                <li class="flex items-center gap-2"><span class="text-[#09fcff]">✔</span> Gestión de recursos externos</li>
-            </ul>
-        </div>
-
-    </div>
-</div>
-<!-- Jimena -->
-<div class="team-card reveal">
-    <div class="team-card-inner">
-
-        <!-- CARA FRONTAL: Fondo morado translúcido con espacio para foto -->
-        <div class="team-card-front bg-purple-950/20 border border-purple-500/30 backdrop-blur-md p-6 rounded-[2rem] flex flex-col justify-center items-center">
-            
-            <!-- Contenedor de foto con tamaño e ícono de respaldo fijos -->
-            <div class="w-32 h-32 rounded-2xl mx-auto mb-6 overflow-hidden border border-purple-500/30 transform -rotate-3 bg-purple-950/50 flex items-center justify-center relative">
-                <!-- Ícono de auto/fórmula de respaldo (siempre presente al fondo) -->
-                <i class="fas fa-car text-4xl text-purple-500/40 absolute z-0 drop-shadow-[0_0_10px_rgba(168,85,247,0.2)]"></i>
-                
-                <!-- Imagen real: si falla por un 404, se oculta limpiamente con opacity-0 -->
-                <img src="static/img/jimena.png" alt="Jimena Monterrosa" class="absolute inset-0 w-full h-full object-cover transform rotate-3 transition-all duration-300 hover:scale-110 z-10" onerror="this.style.opacity='0';">
-            </div>
-
-            <h3 class="text-2xl font-bold font-orbitron text-white">
-                Jimena Monterrosa
-            </h3>
-
-            <p class="text-purple-400 uppercase tracking-[0.25em] text-xs mt-2 font-semibold">
-                Diseñadora del Coche
-            </p>
-        </div>
-
-        <!-- CARA TRASERA: Detalle del rol y viñetas en morado -->
-        <div class="team-card-back bg-purple-950/40 border border-purple-500/40 backdrop-blur-md p-8 rounded-[2rem] text-center flex flex-col justify-center items-center">
-            <h3 class="text-2xl font-bold mb-3 font-orbitron text-purple-400">
-                Jimena Monterrosa
-            </h3>
-
-            <p class="text-gray-300 text-sm leading-relaxed mb-4">
-                Especialista en modelado 3D (CAD), enfocada en optimizar la geometría del monoplaza y analizar la resistencia del aire para maximizar la velocidad en pista.
-            </p>
-
-            <ul class="text-left text-xs text-gray-300 space-y-1.5 font-sans">
-                <li class="flex items-center gap-2"><span class="text-purple-400">✔</span> Modelado 3D (CAD)</li>
-                <li class="flex items-center gap-2"><span class="text-purple-400">✔</span> Optimización geométrica</li>
-                <li class="flex items-center gap-2"><span class="text-purple-400">✔</span> Análisis de resistencia CFD</li>
-                <li class="flex items-center gap-2"><span class="text-purple-400">✔</span> Eficiencia aerodinámica</li>
-            </ul>
-        </div>
-
-    </div>
-</div>
-
-            <!-- Repite el mismo formato para los demás integrantes -->
-
-
-
-        </div>
-    </div>
+<section id="gra1-legacy" class="relative py-24 md:py-32 bg-[#050509] overflow-hidden">
+ <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 12% 20%,rgba(126,53,228,.12),transparent 38%),radial-gradient(ellipse at 90% 75%,rgba(9,252,255,.09),transparent 40%)"></div>
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+  <div class="text-center mb-14 reveal"><p class="text-[#09fcff] text-[10px] tracking-[.4em] font-orbitron mb-4">RACING LEGACY / ARCHIVO DE COMPETICIÓN</p><h2 class="text-4xl md:text-5xl font-orbitron font-bold">GRA1 <span class="text-gradient">2026</span></h2><div class="w-24 h-1 bg-gradient-to-r from-[#7e35e4] to-[#09fcff] mx-auto mt-6"></div><p class="text-gray-400 mt-6 max-w-2xl mx-auto text-sm leading-relaxed">El monoplaza de la generación 2026. Un proyecto que dejó huella en la pista y forma parte del legado que impulsa a la nueva generación.</p></div>
+  <div class="grid grid-cols-1 lg:grid-cols-[1.12fr_.88fr] gap-8 items-stretch mb-12">
+   <div class="gra1-video-shell reveal"><div class="gra1-video-head"><span><i class="fa-solid fa-film text-[#09fcff] mr-2"></i>GRA1 / OFFICIAL RECAP</span><span>GENERACIÓN 2026</span></div><video id="gra1RecapVideo" class="gra1-video" controls playsinline webkit-playsinline muted preload="none" poster="./static/img/gra1-legacy/gra1-video-poster.webp"><source src="./static/video/gra1-generacion-2026.mp4" type="video/mp4">Tu navegador no puede reproducir este video. <a href="./static/video/gra1-generacion-2026.mp4">Abrir video</a>.</video><div class="gra1-video-caption"><span>Registro audiovisual del GRA1</span><span>STEM Racing · Nacional 2026</span></div></div>
+   <div class="gra1-legacy-panel reveal"><p class="text-[#09fcff] text-[10px] tracking-[.3em] font-orbitron mb-4">RESULTADO EN PISTA</p><div class="gra1-stat">4<span>/4</span></div><h3 class="font-orbitron text-xl md:text-2xl font-bold mt-2 mb-4">CARRERAS GANADAS</h3><p class="text-gray-400 text-sm leading-relaxed">El GRA1 consiguió cuatro victorias en cuatro carreras durante la competencia nacional realizada en el Tecnológico de Monterrey, campus Puebla.</p><div class="mt-8 pt-6 border-t border-white/10 grid grid-cols-2 gap-4"><div><strong class="block font-orbitron text-2xl text-[#09fcff]">2026</strong><span class="text-[9px] tracking-[.2em] uppercase text-gray-500">Generación</span></div><div><strong class="block font-orbitron text-2xl text-[#9b70f5]">GRA1</strong><span class="text-[9px] tracking-[.2em] uppercase text-gray-500">Monoplaza</span></div></div></div>
+  </div>
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 reveal"><div><p class="text-[#09fcff] text-[9px] tracking-[.3em] font-orbitron mb-2">DESDE TODOS LOS ÁNGULOS</p><h3 class="font-orbitron text-2xl md:text-3xl font-bold">GALERÍA <span class="text-gradient">GRA1</span></h3></div><p class="text-gray-500 text-xs max-w-sm">Diez vistas del diseño original. Selecciona una imagen para abrirla en resolución completa.</p></div>
+  <div class="gra1-gallery-grid"><a class="gra1-gallery-card" href="./static/img/gra1-legacy/gra1-tres-cuartos-izquierda.webp" target="_blank" rel="noopener" aria-label="Abrir fotografía: Perspectiva frontal izquierda"><img src="./static/img/gra1-legacy/gra1-tres-cuartos-izquierda.webp" alt="GRA1, generación 2026: Perspectiva frontal izquierda" loading="lazy"><span>Perspectiva frontal izquierda</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="gra1-gallery-card" href="./static/img/gra1-legacy/gra1-tres-cuartos-derecha.webp" target="_blank" rel="noopener" aria-label="Abrir fotografía: Perspectiva frontal derecha"><img src="./static/img/gra1-legacy/gra1-tres-cuartos-derecha.webp" alt="GRA1, generación 2026: Perspectiva frontal derecha" loading="lazy"><span>Perspectiva frontal derecha</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="gra1-gallery-card" href="./static/img/gra1-legacy/gra1-lateral.webp" target="_blank" rel="noopener" aria-label="Abrir fotografía: Perfil lateral"><img src="./static/img/gra1-legacy/gra1-lateral.webp" alt="GRA1, generación 2026: Perfil lateral" loading="lazy"><span>Perfil lateral</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="gra1-gallery-card" href="./static/img/gra1-legacy/gra1-lateral-superior-izquierda.webp" target="_blank" rel="noopener" aria-label="Abrir fotografía: Vista lateral superior izquierda"><img src="./static/img/gra1-legacy/gra1-lateral-superior-izquierda.webp" alt="GRA1, generación 2026: Vista lateral superior izquierda" loading="lazy"><span>Vista lateral superior izquierda</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="gra1-gallery-card" href="./static/img/gra1-legacy/gra1-lateral-superior-derecha.webp" target="_blank" rel="noopener" aria-label="Abrir fotografía: Vista lateral superior derecha"><img src="./static/img/gra1-legacy/gra1-lateral-superior-derecha.webp" alt="GRA1, generación 2026: Vista lateral superior derecha" loading="lazy"><span>Vista lateral superior derecha</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="gra1-gallery-card" href="./static/img/gra1-legacy/gra1-vista-superior-frontal.webp" target="_blank" rel="noopener" aria-label="Abrir fotografía: Vista superior frontal"><img src="./static/img/gra1-legacy/gra1-vista-superior-frontal.webp" alt="GRA1, generación 2026: Vista superior frontal" loading="lazy"><span>Vista superior frontal</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="gra1-gallery-card" href="./static/img/gra1-legacy/gra1-vista-superior-posterior.webp" target="_blank" rel="noopener" aria-label="Abrir fotografía: Vista superior posterior"><img src="./static/img/gra1-legacy/gra1-vista-superior-posterior.webp" alt="GRA1, generación 2026: Vista superior posterior" loading="lazy"><span>Vista superior posterior</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="gra1-gallery-card" href="./static/img/gra1-legacy/gra1-posterior.webp" target="_blank" rel="noopener" aria-label="Abrir fotografía: Vista posterior"><img src="./static/img/gra1-legacy/gra1-posterior.webp" alt="GRA1, generación 2026: Vista posterior" loading="lazy"><span>Vista posterior</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="gra1-gallery-card" href="./static/img/gra1-legacy/gra1-perspectiva-derecha.webp" target="_blank" rel="noopener" aria-label="Abrir fotografía: Perspectiva derecha"><img src="./static/img/gra1-legacy/gra1-perspectiva-derecha.webp" alt="GRA1, generación 2026: Perspectiva derecha" loading="lazy"><span>Perspectiva derecha</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="gra1-gallery-card" href="./static/img/gra1-legacy/gra1-en-pista.webp" target="_blank" rel="noopener" aria-label="Abrir fotografía: GRA1 durante la competencia"><img src="./static/img/gra1-legacy/gra1-en-pista.webp" alt="GRA1, generación 2026: GRA1 durante la competencia" loading="lazy"><span>GRA1 durante la competencia</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+  <p class="text-center text-gray-600 text-[9px] tracking-[.22em] uppercase mt-8">Archivo histórico · Generación 2026 · Gallos Racing</p>
+ </div>
 </section>
-
-    <section class="relative py-24 bg-black overflow-hidden">
-        <div class="marquee-wrapper">
-            <div class="marquee-track">
-                <div class="marquee-content">
-                    <span>MATEMÁTICAS</span><span>///</span><span>CIENCIA</span><span>///</span><span>TECNOLOGÍA</span><span>///</span><span>INGENIERÍA</span><span>///</span>
-                    <span>MATEMÁTICAS</span><span>///</span><span>CIENCIA</span><span>///</span><span>TECNOLOGÍA</span><span>///</span><span>INGENIERÍA</span><span>///</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="ingenieria" class="py-32 bg-[#050505] overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
-                <div class="relative reveal">
-                    <div class="absolute -top-10 -left-10 w-64 h-64 bg-[#7e35e4]/10 rounded-full blur-[100px]"></div>
-                    <div class="relative z-10 p-4 bg-white/5 rounded-[2.5rem] border border-white/10 group overflow-hidden shadow-2xl">
-                        <img src="static/img/F1_coche jimena5.png" alt="Coche GR-V3" class="rounded-[2rem] w-full object-cover">
-                    </div>
-                </div>
-
-                <div class="reveal" style="transition-delay: 0.3s">
-                    <h2 class="text-4xl md:text-5xl font-orbitron font-bold mb-8 italic leading-tight">
-                        TECNOLOGÍA <span class="text-gradient underline decoration-[#09fcff]/30">GR-V3</span>
-                    </h2>
-
-                    <p class="text-gray-400 mb-8 leading-relaxed text-lg font-light">
-                        El modelo <span class="text-white font-semibold">GR-V3</span> fue desarrollado bajo principios avanzados de <span class="text-white">aerodinámica, manufactura de precisión y optimización estructural</span>.
-                        Su diseño fue <span class="text-[#09fcff] font-semibold">nominado en las categorías de diseño e ingeniería</span>, destacando por su eficiencia, estabilidad y rendimiento en pista.
-                    </p>
-
-                    <div class="grid grid-cols-3 gap-6 mb-10">
-                        <div class="glass-card p-4 rounded-xl text-center">
-                            <p class="text-2xl font-orbitron text-[#09fcff] font-bold">62g</p>
-                            <p class="text-[10px] uppercase text-gray-500 tracking-widest">Peso</p>
-                        </div>
-                        <div class="glass-card p-4 rounded-xl text-center">
-                            <p class="text-2xl font-orbitron text-[#7e35e4] font-bold">1.37s</p>
-                            <p class="text-[10px] uppercase text-gray-500 tracking-widest">Tiempo</p>
-                        </div>
-                        <div class="glass-card p-4 rounded-xl text-center">
-                            <p class="text-2xl font-orbitron text-[#09fcff]">CNC</p>
-                            <p class="text-[10px] uppercase text-gray-500 tracking-widest">Fabricación</p>
-                        </div>
-                    </div>
-
-                    <p class="text-gray-500 text-sm mb-10 leading-relaxed">
-                        Fabricado con <span class="text-white font-semibold">poliuretano de alta densidad</span> combinado con <span class="text-white font-semibold">filamento PLA</span>, logrando un balance óptimo entre resistencia estructural, peso y precisión en manufactura.
-                    </p>
-
-                    <div class="grid grid-cols-2 gap-6">
-                        <a href="analisis-cfd.html" class="block p-8 glass-card rounded-3xl hover:border-[#7e35e4] transition-all">
-                            <i class="fas fa-wind text-[#7e35e4] text-3xl mb-4"></i>
-                            <h4 class="font-bold text-xs uppercase tracking-widest text-[#7e35e4]">Análisis CFD</h4>
-                            <p class="text-[10px] text-gray-500 mt-2">Optimización aerodinámica mediante simulación de flujo.</p>
-                        </a>
-
-                        <a href="manufactura-cnc.html" class="block p-8 glass-card rounded-3xl hover:border-[#09fcff] transition-all">
-                            <i class="fas fa-microchip text-[#09fcff] text-3xl mb-4"></i>
-                            <h4 class="font-bold text-xs uppercase tracking-widest text-[#09fcff]">Manufactura CNC</h4>
-                            <p class="text-[10px] text-gray-500 mt-2">Precisión milimétrica en cada componente del vehículo.</p>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Gallery Carousel Section -->
-    <section id="galeria" class="py-32 bg-[#050505] relative overflow-hidden">
-        <!-- Elementos de fondo difuminados morado/cyan estilo cyber -->
-        <div class="absolute top-1/4 left-1/10 w-72 h-72 bg-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-1/4 right-1/10 w-72 h-72 bg-[#09fcff]/5 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Encabezado de Sección -->
-            <div class="text-center mb-16 reveal">
-                <h2 class="text-4xl md:text-5xl font-orbitron font-bold">GALERÍA <span class="text-gradient">EN ACCIÓN</span></h2>
-                <div class="w-24 h-1 bg-gradient-to-r from-purple-600 to-[#09fcff] mx-auto mt-6"></div>
-                <p class="text-gray-500 mt-6 uppercase tracking-[0.3em] text-xs font-semibold">El proceso, el taller y la pista</p>
-            </div>
-
-            <!-- Contenedor del Carrusel -->
-            <div class="relative group max-w-5xl mx-auto reveal">
-                <!-- Ventana de visualización (Viewport) -->
-                <div class="overflow-hidden rounded-[2.5rem] border border-purple-500/20 backdrop-blur-md bg-purple-950/10 shadow-[0_0_50px_rgba(168,85,247,0.1)]">
-                    
-                    <!-- CONTENEDOR DESLIZABLE (Aquí agregas las fotos) -->
-                    <div id="carouselTrack" class="flex transition-transform duration-700 ease-out will-change-transform">
-                        
-                        <div class="w-full flex-shrink-0 aspect-[16/9] md:aspect-[21/9]">
-                        <img src="static/img/voltos2.jpeg" alt="Descripción de la foto" class="w-full h-full object-cover select-none pointer-events-none">
-                        </div>
-
-                        <div class="w-full flex-shrink-0 aspect-[16/9] md:aspect-[21/9]">
-                        <img src="static/img/lapiceros.jpeg" alt="Descripción de la foto" class="w-full h-full object-cover select-none pointer-events-none">
-                        </div>
-
-                        <div class="w-full flex-shrink-0 aspect-[16/9] md:aspect-[21/9]">
-                        <img src="static/img/rifa2.jpeg" alt="Descripción de la foto" class="w-full h-full object-cover select-none pointer-events-none">
-                        </div>
-
-                        <div class="w-full flex-shrink-0 aspect-[16/9] md:aspect-[21/9]">
-                        <img src="static/img/cnc.jpeg" alt="Descripción de la foto" class="w-full h-full object-cover select-none pointer-events-none">
-                        </div>
-
-                        <div class="w-full flex-shrink-0 aspect-[16/9] md:aspect-[21/9]">
-                        <img src="static/img/rifa1.jpeg" alt="Descripción de la foto" class="w-full h-full object-cover select-none pointer-events-none">
-                        </div>
-
-                        <div class="w-full flex-shrink-0 aspect-[16/9] md:aspect-[21/9]">
-                        <img src="static/img/playeras.jpeg" alt="Descripción de la foto" class="w-full h-full object-cover select-none pointer-events-none">
-                        </div>
-
-                        <div class="w-full flex-shrink-0 aspect-[16/9] md:aspect-[21/9]">
-                        <img src="static/img/venta.jpeg" alt="Descripción de la foto" class="w-full h-full object-cover select-none pointer-events-none">
-                        </div>
-
-                        <div class="w-full flex-shrink-0 aspect-[16/9] md:aspect-[21/9]">
-                        <img src="static/img/domino.jpeg" alt="Descripción de la foto" class="w-full h-full object-cover select-none pointer-events-none">
-                        </div>
-
-                        <div class="w-full flex-shrink-0 aspect-[16/9] md:aspect-[21/9]">
-                        <img src="static/img/prueba.jpeg" alt="Descripción de la foto" class="w-full h-full object-cover select-none pointer-events-none">
-                        </div>
-
-                        <div class="w-full flex-shrink-0 aspect-[16/9] md:aspect-[21/9]">
-                        <img src="static/img/pista.jpeg" alt="Descripción de la foto" class="w-full h-full object-cover select-none pointer-events-none">
-                        </div>
-
-                        <div class="w-full flex-shrink-0 aspect-[16/9] md:aspect-[21/9]">
-                        <img src="static/img/marketing.jpeg" alt="Descripción de la foto" class="w-full h-full object-cover select-none pointer-events-none">
-                        </div>
-
-                        <!-- ¡PARA AGREGAR MÁS FOTOS EN EL FUTURO, SOLO COPIA Y PEGA EL BLOQUE DE ABAJO AQUÍ! -->
-                        <!-- <div class="w-full flex-shrink-0 aspect-[16/9] md:aspect-[21/9]">
-                            <img src="static/img/TU_FOTO.jpg" alt="Descripción" class="w-full h-full object-cover select-none pointer-events-none">
-                        </div> -->
-
-                    </div>
-                </div>
-
-                <!-- Botón Anterior (Izquierda) -->
-                <button id="prevBtn" class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/60 border border-purple-500/30 text-white flex items-center justify-center backdrop-blur-md opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-purple-600/50 hover:border-purple-400 z-20">
-                    <i class="fas fa-chevron-left text-lg"></i>
-                </button>
-
-                <!-- Botón Siguiente (Derecha) -->
-                <button id="nextBtn" class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/60 border border-purple-500/30 text-white flex items-center justify-center backdrop-blur-md opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-[#09fcff]/40 hover:border-[#09fcff] z-20">
-                    <i class="fas fa-chevron-right text-lg"></i>
-                </button>
-
-                <!-- Indicadores de Posición (Puntitos inferiores) -->
-                <div id="carouselDots" class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2.5 z-20 bg-black/40 px-4 py-2 rounded-full backdrop-blur-sm border border-white/5">
-                    <!-- Se generan automáticamente con JS -->
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="py-28 bg-[#03030a] relative overflow-hidden">
-        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#09fcff 0.6px, transparent 0.6px); background-size: 18px 18px;"></div>
-        <div class="max-w-5xl mx-auto px-6 relative z-10">
-            <h2 class="text-4xl md:text-5xl font-orbitron font-black text-center mb-20 italic text-white">
-                CALENDARIO DEL <span class="text-gradient">PROYECTO</span>
-            </h2>
-
-            <div class="relative">
-                <div class="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 w-[2px] h-full bg-gradient-to-b from-[#09fcff] via-[#7e35e4] to-[#0f0094]"></div>
-
-                <div class="mb-16 flex flex-col md:flex-row items-center md:justify-between group">
-                    <div class="md:w-1/2 md:text-right mb-4">
-                        <span class="text-[#09fcff] font-orbitron font-bold text-sm">OCT 2025</span>
-                    </div>
-                    <div class="w-5 h-5 bg-[#09fcff] rounded-full shadow-[0_0_20px_#09fcff] group-hover:scale-125 transition"></div>
-                    <div class="md:w-1/2 md:pl-10 mt-4">
-                        <div class="glass-card p-6 rounded-2xl border border-[#09fcff]/20">
-                            <h3 class="font-orbitron text-sm font-bold text-white">FORMACIÓN DEL EQUIPO</h3>
-                            <p class="text-xs text-gray-400 mt-2">Estructuración del equipo multidisciplinario y definición de roles estratégicos.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mb-16 flex flex-col md:flex-row-reverse items-center md:justify-between group">
-                    <div class="md:w-1/2 md:text-left mb-4">
-                        <span class="text-[#7e35e4] font-orbitron font-bold text-sm">DIC 2025</span>
-                    </div>
-                    <div class="w-5 h-5 bg-[#7e35e4] rounded-full shadow-[0_0_20px_#7e35e4] group-hover:scale-125 transition"></div>
-                    <div class="md:w-1/2 md:pr-10 mt-4">
-                        <div class="glass-card p-6 rounded-2xl border border-[#7e35e4]/20">
-                            <h3 class="font-orbitron text-sm font-bold text-white">ANÁLISIS CFD</h3>
-                            <p class="text-xs text-gray-400 mt-2">Simulación aerodinámica inicial para optimización de flujo y reducción de drag.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mb-16 flex flex-col md:flex-row items-center md:justify-between group">
-                    <div class="md:w-1/2 md:text-right mb-4">
-                        <span class="text-[#09fcff] font-orbitron font-bold text-sm">ENE 2026</span>
-                    </div>
-                    <div class="w-5 h-5 bg-[#09fcff] rounded-full shadow-[0_0_20px_#09fcff] group-hover:scale-125 transition"></div>
-                    <div class="md:w-1/2 md:pl-10 mt-4">
-                        <div class="glass-card p-6 rounded-2xl border border-[#09fcff]/20">
-                            <h3 class="font-orbitron text-sm font-bold text-white">ALIANZAS TÉCNICAS</h3>
-                            <p class="text-xs text-gray-400 mt-2">Integración de patrocinadores estratégicos para desarrollo de ingeniería y diseño.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mb-16 flex flex-col md:flex-row-reverse items-center md:justify-between group">
-                    <div class="md:w-1/2 md:text-left mb-4">
-                        <span class="text-[#7e35e4] font-orbitron font-bold text-sm">FEB 2026</span>
-                    </div>
-                    <div class="w-5 h-5 bg-[#7e35e4] rounded-full shadow-[0_0_20px_#7e35e4] group-hover:scale-125 transition"></div>
-                    <div class="md:w-1/2 md:pr-10 mt-4">
-                        <div class="glass-card p-6 rounded-2xl border border-[#7e35e4]/20">
-                            <h3 class="font-orbitron text-sm font-bold text-white">MANUFACTURA CNC</h3>
-                            <p class="text-xs text-gray-400 mt-2">Fabricación del vehículo con procesos de maquinado CNC de alta precisión.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mb-16 flex flex-col md:flex-row items-center md:justify-between group">
-                    <div class="md:w-1/2 md:text-right mb-4">
-                        <span class="text-[#09fcff] font-orbitron font-bold text-sm">MAR 2026</span>
-                    </div>
-                    <div class="w-5 h-5 bg-[#09fcff] rounded-full shadow-[0_0_20px_#09fcff] group-hover:scale-125 transition"></div>
-                    <div class="md:w-1/2 md:pl-10 mt-4">
-                        <div class="glass-card p-6 rounded-2xl border border-[#09fcff]/20 relative overflow-hidden">
-                            <div class="absolute inset-0 bg-[#09fcff]/5 opacity-0 group-hover:opacity-100 transition"></div>
-                            <h3 class="font-orbitron text-sm font-bold text-white relative z-10">INCORPORACIÓN DE PATROCINADORES</h3>
-                            <p class="text-xs text-gray-400 mt-2 leading-relaxed relative z-10">
-                                Integración de aliados estratégicos: <strong>Lavo-Yo</strong>, <strong>SIMATH</strong> y <strong>Soluciones Automotrices OUM</strong>, fortaleciendo manufactura, servicios y soporte técnico del proyecto.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mb-16 flex flex-col md:flex-row-reverse items-center md:justify-between group">
-                    <div class="md:w-1/2 md:text-left mb-4">
-                        <span class="text-white font-orbitron font-bold text-sm">27 MAR 2026</span>
-                    </div>
-                    <div class="w-6 h-6 bg-white rounded-full shadow-[0_0_25px_#ffffff] group-hover:scale-125 transition"></div>
-                    <div class="md:w-1/2 md:pr-10 mt-4">
-                        <div class="glass-card p-6 rounded-2xl border border-white/30 relative overflow-hidden">
-                            <div class="absolute inset-0 bg-gradient-to-r from-white/10 to-[#09fcff]/10 opacity-0 group-hover:opacity-100 transition"></div>
-                            <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-white to-[#09fcff]"></div>
-                            <h3 class="font-orbitron text-sm font-bold text-white relative z-10">🥈 PODIO NACIONAL</h3>
-                            <p class="text-xs text-gray-400 mt-2 leading-relaxed relative z-10">
-                                Gallos Racing obtuvo el <span class="text-gray-200 font-bold">segundo lugar nacional</span> en la competencia <span class="text-white font-semibold">DGTI BP</span>, destacando en ingeniería, diseño y trabajo en equipo. 
-                                Además, se obtuvo el reconocimiento en <span class="text-[#09fcff] font-bold">presentación verbal</span>, consolidando nuestra capacidad de comunicación y visión del proyecto.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="patrocinadores" class="py-32 bg-black">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="reveal mb-20">
-                <h2 class="text-4xl font-orbitron font-bold italic">
-                    NUESTROS <span class="text-gradient">PATROCINADORES</span>
-                </h2>
-                <p class="text-gray-500 text-xs font-bold tracking-[0.2em] uppercase mt-4">Empresas que impulsan nuestro sueño</p>
-            </div>
-
-            <div class="mb-20 reveal">
-                <h3 class="text-sm font-orbitron tracking-[0.3em] text-[#7e35e4] uppercase mb-8 font-bold">Patrocinadores Platinum</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 justify-items-center">
-                    <a href="https://www.facebook.com/NissanTehuacanOficial?locale=es_LA" target="_blank" class="w-full max-w-md aspect-video glass-card p-8 flex items-center justify-center rounded-2xl group border border-[#7e35e4]/30 shadow-[0_0_30px_rgba(126,53,228,0.15)]">
-                        <img src="static/img/NISSAN (1).png" class="max-h-full object-contain filter grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition duration-500">
-                    </a>
-                    <a href="simath.html" target="_blank" class="w-full max-w-md aspect-video glass-card p-8 flex items-center justify-center rounded-2xl group border border-[#7e35e4]/30 shadow-[0_0_30px_rgba(126,53,228,0.15)]">
-                        <img src="static/img/simath.png" class="max-h-full object-contain filter grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition duration-500">
-                    </a>
-                    <a href="prax.html" target="_blank" class="w-full max-w-md aspect-video glass-card p-8 flex items-center justify-center rounded-2xl group border border-[#7e35e4]/30 shadow-[0_0_30px_rgba(126,53,228,0.15)]">
-                        <img src="static/img/Logo_prax_recurso1.png" class="max-h-full object-contain filter grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition duration-500">
-                    </a>
-                    <a href="https://www.facebook.com/RestauranteLenaYVino/?locale=es_LA" target="_blank" class="w-full max-w-md aspect-video glass-card p-8 flex items-center justify-center rounded-2xl group border border-[#7e35e4]/30 shadow-[0_0_30px_rgba(126,53,228,0.15)]">
-                        <img src="static/img/LEÑA Y VINO.png" class="max-h-full object-contain filter grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition duration-500">
-                    </a>
-                    <a href="https://www.instagram.com/visualizarte_mat/" target="_blank" class="w-full max-w-md aspect-video glass-card p-8 flex items-center justify-center rounded-2xl group border border-[#7e35e4]/30 shadow-[0_0_30px_rgba(126,53,228,0.15)]">
-                        <img src="static/img/visual.png" class="max-h-full object-contain filter grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition duration-500">
-                    </a>
-                    <a href="hydrocell.html" target="_blank" class="w-full max-w-md aspect-video glass-card p-8 flex items-center justify-center rounded-2xl group border border-[#7e35e4]/30 shadow-[0_0_30px_rgba(126,53,228,0.15)]">
-                        <img src="static/img/HYDROCELL_LOGO_BLANCO (1).png" class="max-h-full object-contain filter grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition duration-500">
-                    </a>
-                </div>
-            </div>
-
-            <div class="reveal">
-                <h3 class="text-sm font-orbitron tracking-[0.3em] text-[#09fcff] uppercase mb-10 font-bold">Patrocinadores Gold</h3>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-items-center">
-                    
-                    <a href="rexcue.html" target="_blank" class="w-full aspect-video glass-card p-6 flex items-center justify-center rounded-2xl group col-span-2 md:col-span-1">
-                        <img src="static/img/Rexcue.png" class="max-h-full object-contain filter grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition duration-500">
-                    </a>
-                    <a href="lavoyo.html" target="_blank" class="w-full aspect-video glass-card p-6 flex items-center justify-center rounded-2xl group col-span-2 md:col-span-1">
-                        <img src="static/img/logo_lavanderia.png" class="max-h-full object-contain filter grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition duration-500">
-                    </a>
-                    <a href="soluciones.html" target="_blank" class="w-full aspect-video glass-card p-6 flex items-center justify-center rounded-2xl group col-span-2 md:col-span-1">
-                        <img src="static/img/saluciones.png" class="max-h-full object-contain filter grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition duration-500">
-                    </a>
-                    
-                    <a href="https://www.uttehuacan.edu.mx/web/" target="_blank" class="w-full aspect-video glass-card p-6 flex items-center justify-center rounded-2xl group col-span-2 md:col-span-1">
-                        <img src="static/img/utt.png" class="max-h-full object-contain filter grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition duration-500">
-                    </a>
-                    <a href="https://www.facebook.com/PuertoEscondidoPescadosYMariscos1/?locale=es_LA" target="_blank" class="w-full aspect-video glass-card p-6 flex items-center justify-center rounded-2xl group col-span-2 md:col-span-1">
-                        <img src="static/img/LOGO_PUERTO ESCONDIDO_blanco.png" class="max-h-full object-contain filter grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition duration-500">
-                    </a>
-                    <a href="" target="_blank" class="w-full aspect-video glass-card p-6 flex items-center justify-center rounded-2xl group col-span-2 md:col-span-1">
-                        <img src="static/img/logo_servicio_automotriz_naty-BLANCO.png" class="max-h-full object-contain filter grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition duration-500">
-                    </a>
-                    <a href="https://www.facebook.com/elnogaltepolemx/?locale=es_LA" target="_blank" class="w-full aspect-video glass-card p-6 flex items-center justify-center rounded-2xl group col-span-2 md:col-span-1">
-                        <img src="static/img/EL NOGAL TEPOLE.png" class="max-h-full object-contain filter grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition duration-500">
-                    </a>
-                    <a href="https://www.facebook.com/www.elcomando.com.mx?locale=es_LA" target="_blank" class="w-full aspect-video glass-card p-6 flex items-center justify-center rounded-2xl group col-span-2 md:col-span-1">
-                        <img src="static/img/el_comando.png" class="max-h-full object-contain filter grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition duration-500">
-                    </a>
-                    <a href="https://www.instagram.com/egetec_1/" target="_blank" class="w-full aspect-video glass-card p-6 flex items-center justify-center rounded-2xl group col-span-2 md:col-span-1">
-                        <img src="static/img/ege.png" class="max-h-full object-contain filter grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition duration-500">
-                    </a>
-                    <a href="https://www.facebook.com/cristaleriastenorio?locale=es_LA" target="_blank" class="w-full aspect-video glass-card p-6 flex items-center justify-center rounded-2xl group col-span-2 md:col-span-1">
-                        <img src="static/img/tenorio.png" class="max-h-full object-contain filter grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition duration-500">
-                    </a>
-                    
-                    <div class="w-full aspect-video glass-card flex items-center justify-center rounded-2xl border-dashed border-white/10"><span class="text-[10px] font-bold text-gray-600 uppercase tracking-widest">Tu Logo Aquí</span></div>
-                    <div class="w-full aspect-video glass-card flex items-center justify-center rounded-2xl border-dashed border-white/10"><span class="text-[10px] font-bold text-gray-600 uppercase tracking-widest">Tu Logo Aquí</span></div>
-                </div>
-            </div>
-
-            <div class="mt-20 reveal">
-                <h3 class="text-sm font-orbitron tracking-[0.3em] text-gray-400 uppercase mb-10 font-bold">Patrocinadores Silver</h3>
-                <div class="grid grid-cols-2 md:grid-cols-5 gap-6 items-center justify-items-center">
-                   <a href="" target="_blank" class="w-full aspect-video glass-card p-6 flex items-center justify-center rounded-2xl group col-span-2 md:col-span-1">
-                        <img src="static/img/RINCON DEL PAPEL.png" class="max-h-full object-contain filter grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition duration-500">
-                    </a>
-                    <div class="w-full aspect-video glass-card flex items-center justify-center rounded-xl border-dashed border-white/5 opacity-40"><span class="text-[10px] font-bold text-gray-600 uppercase tracking-widest">Tu Logo</span></div>
-                    <div class="w-full aspect-video glass-card flex items-center justify-center rounded-xl border-dashed border-white/5 opacity-40"><span class="text-[10px] font-bold text-gray-600 uppercase tracking-widest">Tu Logo</span></div>
-                    <div class="w-full aspect-video glass-card flex items-center justify-center rounded-xl border-dashed border-white/5 opacity-40"><span class="text-[10px] font-bold text-gray-600 uppercase tracking-widest">Tu Logo</span></div>
-                    <div class="w-full aspect-video glass-card flex items-center justify-center rounded-xl border-dashed border-white/5 opacity-40"><span class="text-[10px] font-bold text-gray-600 uppercase tracking-widest">Tu Logo</span></div>
-                </div>
-            </div>
-
-            <div class="mt-20 reveal">
-                <h3 class="text-sm font-orbitron tracking-[0.3em] text-blue-400 uppercase mb-10 font-bold">Socios y colaboradores</h3>
-                <div class="grid grid-cols-2 md:grid-cols-5 gap-6 items-center justify-items-center">
-                   <a href="https://www.instagram.com/grupovoltos/" target="_blank" class="w-full aspect-video glass-card p-6 flex items-center justify-center rounded-2xl group col-span-2 md:col-span-1">
-                        <img src="static/img/logo voltos-02.png" class="max-h-full object-contain filter grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition duration-500">
-                    </a>
-                    <div class="w-full aspect-video glass-card flex items-center justify-center rounded-xl border-dashed border-white/5 opacity-40"><span class="text-[10px] font-bold text-gray-600 uppercase tracking-widest">Tu Logo</span></div>
-                    <div class="w-full aspect-video glass-card flex items-center justify-center rounded-xl border-dashed border-white/5 opacity-40"><span class="text-[10px] font-bold text-gray-600 uppercase tracking-widest">Tu Logo</span></div>
-                    <div class="w-full aspect-video glass-card flex items-center justify-center rounded-xl border-dashed border-white/5 opacity-40"><span class="text-[10px] font-bold text-gray-600 uppercase tracking-widest">Tu Logo</span></div>
-                    <div class="w-full aspect-video glass-card flex items-center justify-center rounded-xl border-dashed border-white/5 opacity-40"><span class="text-[10px] font-bold text-gray-600 uppercase tracking-widest">Tu Logo</span></div>
-                </div>
-            </div>
-
-            <div class="mt-24 p-12 glass-card rounded-[3rem] max-w-4xl mx-auto border-[#7e35e4]/20 reveal relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-[#09fcff]/5 rounded-full -mr-16 -mt-16 blur-3xl"></div>
-                <h3 class="text-3xl font-orbitron font-bold mb-6 italic tracking-tight">¿QUIERES SER PARTE DEL <span class="text-[#09fcff]">ÉXITO</span>?</h3>
-                <p class="text-gray-400 mb-10 text-lg leading-relaxed max-w-2xl mx-auto font-light">
-                    Únete a la familia de Gallos Racing. Contamos con paquetes de patrocinio diseñados para dar la máxima visibilidad a tu marca en competencias nacionales e internacionales.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                    <a href="https://www.instagram.com/gallos229_racingteam?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="btn-gradient px-12 py-5 rounded-2xl text-xs font-black tracking-[0.2em] uppercase w-full sm:w-auto">
-                        Solicitar Dossier de Patrocinio
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="beneficios" class="py-32 bg-[#050505] relative overflow-hidden">
+<section id="alineacion" class="py-24 md:py-32 bg-[#050505]"><div class="max-w-7xl mx-auto px-4"><div class="text-center mb-16 reveal"><h2 class="text-4xl md:text-5xl font-orbitron font-bold">NUEVA <span class="text-gradient">ALINEACIÓN</span></h2><div class="w-24 h-1 bg-gradient-to-r from-[#7e35e4] to-[#09fcff] mx-auto mt-6"></div><p class="text-gray-400 mt-6 uppercase tracking-[.2em] text-xs">Los próximos protagonistas están por revelarse</p><p class="text-gray-600 text-sm mt-3">La identidad, los integrantes y los roles oficiales se anunciarán próximamente.</p></div>
+ <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"><div class="glass-card rounded-3xl p-8 text-center reveal"><div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-[#0f0094]/50 to-[#7e35e4]/30 border border-[#09fcff]/20 flex items-center justify-center mb-6"><i class="fas fa-lock text-2xl text-[#09fcff]"></i></div><h3 class="font-orbitron text-sm tracking-widest mb-3">DIRECCIÓN</h3><span class="inline-block text-[10px] tracking-[.2em] text-[#09fcff] border border-[#09fcff]/30 rounded-full px-4 py-2">POR REVELAR</span></div><div class="glass-card rounded-3xl p-8 text-center reveal"><div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-[#0f0094]/50 to-[#7e35e4]/30 border border-[#09fcff]/20 flex items-center justify-center mb-6"><i class="fas fa-lock text-2xl text-[#09fcff]"></i></div><h3 class="font-orbitron text-sm tracking-widest mb-3">INGENIERÍA</h3><span class="inline-block text-[10px] tracking-[.2em] text-[#09fcff] border border-[#09fcff]/30 rounded-full px-4 py-2">POR REVELAR</span></div><div class="glass-card rounded-3xl p-8 text-center reveal"><div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-[#0f0094]/50 to-[#7e35e4]/30 border border-[#09fcff]/20 flex items-center justify-center mb-6"><i class="fas fa-lock text-2xl text-[#09fcff]"></i></div><h3 class="font-orbitron text-sm tracking-widest mb-3">DISEÑO</h3><span class="inline-block text-[10px] tracking-[.2em] text-[#09fcff] border border-[#09fcff]/30 rounded-full px-4 py-2">POR REVELAR</span></div><div class="glass-card rounded-3xl p-8 text-center reveal"><div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-[#0f0094]/50 to-[#7e35e4]/30 border border-[#09fcff]/20 flex items-center justify-center mb-6"><i class="fas fa-lock text-2xl text-[#09fcff]"></i></div><h3 class="font-orbitron text-sm tracking-widest mb-3">MANUFACTURA</h3><span class="inline-block text-[10px] tracking-[.2em] text-[#09fcff] border border-[#09fcff]/30 rounded-full px-4 py-2">POR REVELAR</span></div><div class="glass-card rounded-3xl p-8 text-center reveal"><div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-[#0f0094]/50 to-[#7e35e4]/30 border border-[#09fcff]/20 flex items-center justify-center mb-6"><i class="fas fa-lock text-2xl text-[#09fcff]"></i></div><h3 class="font-orbitron text-sm tracking-widest mb-3">MARKETING</h3><span class="inline-block text-[10px] tracking-[.2em] text-[#09fcff] border border-[#09fcff]/30 rounded-full px-4 py-2">POR REVELAR</span></div><div class="glass-card rounded-3xl p-8 text-center reveal"><div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-[#0f0094]/50 to-[#7e35e4]/30 border border-[#09fcff]/20 flex items-center justify-center mb-6"><i class="fas fa-lock text-2xl text-[#09fcff]"></i></div><h3 class="font-orbitron text-sm tracking-widest mb-3">FINANZAS</h3><span class="inline-block text-[10px] tracking-[.2em] text-[#09fcff] border border-[#09fcff]/30 rounded-full px-4 py-2">POR REVELAR</span></div></div><p class="text-center text-gray-600 text-xs mt-10">Mismo objetivo. Nuevo equipo.</p></div></section><section id="calendario" class="py-24 md:py-28 bg-[#03030a] relative overflow-hidden"><div class="absolute inset-0 opacity-10" style="background-image:radial-gradient(#09fcff .6px,transparent .6px);background-size:18px 18px"></div><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10"><div class="text-center mb-16 reveal"><p class="text-[#09fcff] text-xs tracking-[.35em] font-orbitron mb-4">STEM RACING MÉXICO</p><h2 class="text-4xl md:text-5xl font-orbitron font-bold">CALENDARIO <span class="text-gradient">2027</span></h2><div class="w-24 h-1 bg-gradient-to-r from-[#7e35e4] to-[#09fcff] mx-auto mt-6"></div><p class="text-gray-500 mt-6 text-xs uppercase tracking-[.25em]">Preparación · Regional Centro-Sur · Final Nacional</p></div>
+ <div class="mb-8 rounded-2xl p-4 bg-gradient-to-r from-[#0f0094] via-[#7e35e4] to-[#09fcff] text-white font-orbitron text-sm tracking-widest">PREPARACIÓN <span class="font-sans tracking-normal ml-3">Diciembre a febrero</span></div><div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
+ <article class="glass-card rounded-2xl p-6"><p class="text-[#09fcff] font-orbitron text-sm">11 DIC</p><h3 class="font-orbitron text-xl my-3">Kickoff</h3><p class="text-gray-400 text-sm">Inicio de temporada.</p><span class="text-xs text-gray-500 mt-4 inline-block">Punto de partida</span></article>
+ <article class="glass-card rounded-2xl p-6"><p class="text-[#09fcff] font-orbitron text-sm">21 DIC</p><h3 class="font-orbitron text-xl my-3">Reglamentos</h3><p class="text-gray-400 text-sm">Publicación de los reglamentos de competencia y técnicos.</p></article>
+ <article class="glass-card rounded-2xl p-6"><p class="text-[#09fcff] font-orbitron text-sm">11 ENE – 25 FEB</p><h3 class="font-orbitron text-xl my-3">Capacitaciones</h3><p class="text-gray-400 text-sm">Con MX STEAM, de lunes a jueves. Kits durante enero.</p></article></div>
+ <div class="mb-8 rounded-2xl p-4 bg-gradient-to-r from-[#0f0094] via-[#7e35e4] to-[#09fcff] text-white font-orbitron text-sm tracking-widest">COMPETENCIA <span class="font-sans tracking-normal ml-3">Abril a junio</span></div><div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+ <article class="glass-card rounded-2xl p-6 border-t-2 border-[#09fcff]"><p class="text-[#09fcff] font-orbitron text-sm">8–9 ABR</p><h3 class="font-orbitron text-xl my-3">Regional Centro-Sur</h3><p class="text-gray-400 text-sm">Primera competencia regional.</p><span class="text-xs text-gray-500 mt-4 inline-block">Entregables: 1 de abril</span></article>
+ <article class="glass-card rounded-2xl p-6"><p class="text-[#09fcff] font-orbitron text-sm">9–11 JUN</p><h3 class="font-orbitron text-xl my-3">Final Nacional</h3><p class="text-gray-400 text-sm">Cierre de la etapa nacional.</p><span class="text-xs text-gray-500 mt-4 inline-block">Entregables: 2 de junio</span></article></div>
+ <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-10"><div class="glass-card rounded-2xl p-6"><i class="fas fa-clock text-[#09fcff] mb-3"></i><h3 class="font-orbitron text-sm mb-2">CIERRE DE ENTREGABLES</h3><p class="text-gray-400 text-sm">23:59 h (centro de México), una semana antes de cada competencia.</p></div><div class="glass-card rounded-2xl p-6"><i class="fas fa-comments text-[#7e35e4] mb-3"></i><h3 class="font-orbitron text-sm mb-2">RETROALIMENTACIÓN</h3><p class="text-gray-400 text-sm">Dentro del mes posterior a cada competencia.</p></div></div>
+ <p class="text-center text-gray-600 text-xs mt-10">Fechas y actividades conforme al calendario STEM Racing México 2027 compartido por el equipo.</p></div></section>
+<section id="patrocinadores" class="sponsors-section py-24 md:py-32 bg-black relative overflow-hidden"><div class="absolute inset-0 sponsor-glow pointer-events-none"></div><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+ <div class="reveal mb-16"><p class="text-[#09fcff] text-[10px] tracking-[.4em] font-orbitron mb-4">ALIANZAS QUE HACEN POSIBLE EL PROYECTO</p><h2 class="text-3xl sm:text-4xl md:text-5xl font-orbitron font-bold italic">NUESTROS <span class="text-gradient">PATROCINADORES</span></h2><p class="text-gray-400 text-xs sm:text-sm tracking-[.15em] uppercase mt-5">Empresas que impulsan nuestro sueño</p></div>
+ <div class="sponsor-tier reveal"><h3 class="tier-title tier-platinum">PATROCINADORES PLATINUM</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl mx-auto"><div class="sponsor-placeholder platinum"><i class="fas fa-plus"></i><span>SU LOGO AQUÍ</span></div><div class="sponsor-placeholder platinum"><i class="fas fa-plus"></i><span>SU LOGO AQUÍ</span></div></div></div>
+ <div class="sponsor-tier reveal"><h3 class="tier-title tier-gold">PATROCINADORES GOLD</h3><div class="grid grid-cols-2 md:grid-cols-4 gap-4"><div class="sponsor-placeholder gold"><i class="fas fa-plus"></i><span>SU LOGO AQUÍ</span></div><div class="sponsor-placeholder gold"><i class="fas fa-plus"></i><span>SU LOGO AQUÍ</span></div><div class="sponsor-placeholder gold"><i class="fas fa-plus"></i><span>SU LOGO AQUÍ</span></div><div class="sponsor-placeholder gold"><i class="fas fa-plus"></i><span>SU LOGO AQUÍ</span></div></div></div>
+ <div class="sponsor-tier reveal"><h3 class="tier-title tier-silver">PATROCINADORES SILVER</h3><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4"><div class="sponsor-placeholder silver"><i class="fas fa-plus"></i><span>SU LOGO AQUÍ</span></div><div class="sponsor-placeholder silver"><i class="fas fa-plus"></i><span>SU LOGO AQUÍ</span></div><div class="sponsor-placeholder silver"><i class="fas fa-plus"></i><span>SU LOGO AQUÍ</span></div><div class="sponsor-placeholder silver"><i class="fas fa-plus"></i><span>SU LOGO AQUÍ</span></div><div class="sponsor-placeholder silver"><i class="fas fa-plus"></i><span>SU LOGO AQUÍ</span></div></div></div>
+ <div class="sponsor-tier reveal"><h3 class="tier-title tier-partner">SOCIOS Y COLABORADORES</h3><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4"><div class="sponsor-placeholder partner"><i class="fas fa-plus"></i><span>SU LOGO AQUÍ</span></div><div class="sponsor-placeholder partner"><i class="fas fa-plus"></i><span>SU LOGO AQUÍ</span></div><div class="sponsor-placeholder partner"><i class="fas fa-plus"></i><span>SU LOGO AQUÍ</span></div><div class="sponsor-placeholder partner"><i class="fas fa-plus"></i><span>SU LOGO AQUÍ</span></div><div class="sponsor-placeholder partner"><i class="fas fa-plus"></i><span>SU LOGO AQUÍ</span></div></div></div>
+ <div class="sponsor-cta reveal mt-20 rounded-3xl p-7 sm:p-12 max-w-5xl mx-auto"><div class="sponsor-cta-line"></div><p class="text-[#09fcff] font-orbitron text-[10px] tracking-[.35em] mb-4">CONSTRUYAMOS ALGO EXTRAORDINARIO</p><h3 class="text-2xl sm:text-3xl md:text-4xl font-orbitron font-bold italic">¿QUIERES SER PARTE DEL <span class="text-gradient">ÉXITO?</span></h3><p class="text-gray-400 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto mt-5 mb-8">Únete a la familia de Gallos Racing. Conoce las oportunidades de colaboración y los espacios disponibles para impulsar tu marca junto a nuestro proyecto.</p><a href="https://www.instagram.com/gallos229_racingteam" target="_blank" rel="noopener" class="btn-gradient inline-flex justify-center px-9 py-4 rounded-2xl text-xs font-black tracking-[.18em] uppercase">Solicitar información de patrocinio</a></div>
+ </div></section>
+<section id="beneficios" class="py-32 bg-[#050505] relative overflow-hidden">
         <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_#09fcff_0%,_transparent_70%)]"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="text-center mb-24 reveal">
@@ -1143,7 +761,7 @@ body {
                 <div class="glass-card p-8 rounded-3xl reveal border-t-4 border-t-[#09fcff]">
                     <i class="fas fa-bullhorn text-[#09fcff] text-3xl mb-6"></i>
                     <h3 class="font-orbitron text-sm font-bold text-white mb-3 uppercase tracking-widest">Visibilidad de Marca</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">Presencia en el vehículo, uniformes oficiales y material digital del equipo durante competencias nacionales.</p>
+                    <p class="text-gray-400 text-sm leading-relaxed">Opciones de presencia de marca en el monoplaza, uniformes y materiales digitales, de acuerdo con el nivel de colaboración.</p>
                 </div>
                 <div class="glass-card p-8 rounded-3xl reveal border-t-4 border-t-[#7e35e4]" style="transition-delay: 0.1s">
                     <i class="fas fa-users text-[#7e35e4] text-3xl mb-6"></i>
@@ -1153,7 +771,7 @@ body {
                 <div class="glass-card p-8 rounded-3xl reveal border-t-4 border-t-[#09fcff]" style="transition-delay: 0.2s">
                     <i class="fas fa-trophy text-[#09fcff] text-3xl mb-6"></i>
                     <h3 class="font-orbitron text-sm font-bold text-white mb-3 uppercase tracking-widest">Asociación con Éxito</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">Relaciona tu empresa con un equipo ganador reconocido a nivel nacional en F1 in Schools.</p>
+                    <p class="text-gray-400 text-sm leading-relaxed">Asocia tu marca con una iniciativa educativa que promueve el talento joven, la innovación y la competencia STEM.</p>
                 </div>
                 <div class="glass-card p-8 rounded-3xl reveal border-t-4 border-t-[#7e35e4]">
                     <i class="fas fa-lightbulb text-[#7e35e4] text-3xl mb-6"></i>
@@ -1173,254 +791,221 @@ body {
             </div>
         </div>
     </section>
+<footer class="py-16 border-t border-white/5 bg-[#030303]"><div class="max-w-7xl mx-auto px-4"><div class="flex flex-col md:flex-row justify-between items-center gap-8 mb-12"><a href="#inicio" class="flex items-center"><img src="static/img/LOGO.png" alt="Gallos Racing" class="w-11 h-11 mr-3"><span class="text-xl font-orbitron font-bold">GALLOS <span class="text-gradient">RACING</span></span></a><div class="flex gap-7 text-2xl"><a href="https://www.instagram.com/gallos229_racingteam" target="_blank" rel="noopener" aria-label="Instagram" class="text-gray-500 hover:text-[#09fcff]"><i class="fab fa-instagram"></i></a><a href="https://www.facebook.com/profile.php?id=61588662238076" target="_blank" rel="noopener" aria-label="Facebook" class="text-gray-500 hover:text-[#09fcff]"><i class="fab fa-facebook"></i></a><a href="https://www.tiktok.com/@gallos.racing" target="_blank" rel="noopener" aria-label="TikTok" class="text-gray-500 hover:text-[#09fcff]"><i class="fab fa-tiktok"></i></a></div></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center border-y border-white/5 py-8"><div><h3 class="text-[#09fcff] text-xs tracking-widest mb-2">UBICACIÓN</h3><p class="text-gray-500 text-sm">Tehuacán, Puebla, México</p></div><div><h3 class="text-[#09fcff] text-xs tracking-widest mb-2">COMPETENCIA</h3><p class="text-gray-500 text-sm">STEM Racing México · 2027</p></div><div><h3 class="text-[#09fcff] text-xs tracking-widest mb-2">CONTACTO</h3><p class="text-gray-500 text-sm">Vía Instagram</p></div></div><p class="text-gray-600 text-[10px] text-center uppercase tracking-widest mt-8">© 2027 Gallos Racing. Todos los derechos reservados.</p><p class="text-gray-500 text-xs text-center mt-4">Sitio programado y desarrollado por <a href="https://tecnybyte.github.io/" target="_blank" rel="noopener" class="text-[#09fcff]">TECNYBYTE</a> — <a href="https://tecnybyte.github.io/perfil-jose-antonio-perez-delgado.html" target="_blank" rel="noopener" class="hover:text-[#09fcff]">José Antonio Pérez Delgado</a></p></div></footer><script>
+function toggleMenu(){const menu=document.getElementById('mobile-menu');menu.classList.toggle('hidden');const btn=document.querySelector('nav button[aria-label="Abrir menú"]');if(btn)btn.setAttribute('aria-expanded',String(!menu.classList.contains('hidden')));}
+function dismissIntro(saveVisit=false){const intro=document.getElementById('intro-loader');if(!intro)return;intro.classList.add('is-leaving');if(saveVisit){try{localStorage.setItem('gallosRacingIntroSeen2027','1');}catch(e){}}setTimeout(()=>intro.remove(),700);}
+(function(){const intro=document.getElementById('intro-loader');if(!intro)return;let seen=false;try{seen=localStorage.getItem('gallosRacingIntroSeen2027')==='1';}catch(e){}if(seen){intro.remove();return;}const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(()=>dismissIntro(true),reduced?450:2600);})();
 
-    <footer class="py-20 border-t border-white/5 bg-[#030303]">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="flex flex-col md:flex-row justify-between items-center mb-16 gap-8">
-                <div class="flex items-center">
-                    <img src="static/img/LOGO.png" alt="Logo" class="w-10 h-10 mr-4">
-                    <div class="text-xl font-orbitron font-bold">GALLOS <span class="text-gradient">RACING</span></div>
-                </div>
-                <div class="flex space-x-8 text-2xl">
-                    <a href="https://www.instagram.com/gallos229_racingteam" target="_blank" class="text-gray-500 hover:text-[#09fcff] transition-all transform hover:scale-110"><i class="fab fa-instagram"></i></a>
-                    <a href="https://www.facebook.com/profile.php?id=61588662238076&ref=PROFILE_EDIT_ig_profile_ac" class="text-gray-500 hover:text-[#09fcff] transition-all transform hover:scale-110"><i class="fab fa-facebook"></i></a>
-                    <a href="https://www.tiktok.com/@gallos.racing" class="text-gray-500 hover:text-[#09fcff] transition-all transform hover:scale-110"><i class="fab fa-tiktok"></i></a>
-                </div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left border-y border-white/5 py-10 mb-10">
-                <div>
-                    <h5 class="font-bold text-xs uppercase tracking-widest mb-4 text-[#09fcff]">Ubicación</h5>
-                    <p class="text-gray-500 text-sm italic">Tehuacán, Puebla, México</p>
-                </div>
-                <div>
-                    <h5 class="font-bold text-xs uppercase tracking-widest mb-4 text-[#09fcff]">Competencia</h5>
-                    <p class="text-gray-500 text-sm italic">Final Nacional Stem Racing</p>
-                </div>
-                <div>
-                    <h5 class="font-bold text-xs uppercase tracking-widest mb-4 text-[#09fcff]">Contacto</h5>
-                    <p class="text-gray-500 text-sm italic">Vía Directa Instagram</p>
-                </div>
-            </div>
-            <p class="text-gray-700 text-[10px] text-center uppercase tracking-[0.5em]">© 2024-2026 Gallos Racing Team. Todos los derechos reservados.</p>
-        </div>
 
-        <p>© 2026 Gallos Racing.</p>
-    <p>
-        Programado y desarrollado por
-        <a href="https://tecnybyte.github.io/" target="_blank" rel="noopener">
-            TECNYBYTE
-        </a>
-        — <a href="https://tecnybyte.github.io/perfil-jose-antonio-perez-delgado.html" target="_blank" rel="noopener">
-            José Antonio Pérez Delgado
-        </a>
-    </p>
-    </footer>
+// Reproduce el resumen del GRA1 únicamente cuando la sección entra en pantalla.
+(function(){
+ const video=document.getElementById('gra1RecapVideo');
+ const section=document.getElementById('gra1-legacy');
+ if(!video||!section||!('IntersectionObserver' in window))return;
+ video.muted=true; video.playsInline=true;
+ let activated=false;
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(entry.isIntersecting && entry.intersectionRatio>=0.42){
+    if(!activated){video.load();activated=true;}
+    const promise=video.play(); if(promise&&promise.catch)promise.catch(()=>{ /* El usuario puede iniciar con el control si el navegador bloquea autoplay. */ });
+   }else if(!entry.isIntersecting){video.pause();}
+  }
+ },{threshold:[0,.2,.42,.65]});
+ observer.observe(section);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause();});
+})();
 
-    <script>
-        function toggleMenu() {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
-        }
+const progressBar=document.getElementById('progress-bar');
+function revealOnScroll(){const max=document.documentElement.scrollHeight-innerHeight;progressBar.style.width=(max>0?(scrollY/max)*100:0)+'%';document.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight-70)el.classList.add('active')});}
+addEventListener('scroll',revealOnScroll,{passive:true});addEventListener('load',revealOnScroll);
+// Etapas 2027: secuencia basada en el calendario compartido por el equipo.
+// Las fechas se interpretan en horario del centro de México.
+const stages=[
+ {start:'2026-12-11T00:00:00-06:00',end:'2026-12-21T00:00:00-06:00',label:'Estamos analizando los reglamentos',next:'Siguiente fecha: publicación de reglamentos · 21 de diciembre de 2026',detail:'Revisamos las bases técnicas y deportivas para preparar esta nueva temporada.',target:'2026-12-21T00:00:00-06:00'},
+ {start:'2026-12-21T00:00:00-06:00',end:'2027-01-11T00:00:00-06:00',label:'Estamos preparando los talleres y cursos',next:'Inicio de capacitaciones · 11 de enero de 2027',detail:'Organizamos el inicio de la formación con MX STEAM.',target:'2027-01-11T00:00:00-06:00'},
+ {start:'2027-01-11T00:00:00-06:00',end:'2027-02-26T00:00:00-06:00',label:'Estamos en talleres y cursos de preparación',next:'Cierre de capacitaciones · 25 de febrero de 2027',detail:'Capacitaciones con MX STEAM, de lunes a jueves. Kits durante enero.',target:'2027-02-26T00:00:00-06:00'},
+ {start:'2027-02-26T00:00:00-06:00',end:'2027-04-01T00:00:00-06:00',label:'Estamos desarrollando nuestros entregables',next:'Entrega de documentos · 1 de abril de 2027',detail:'Aplicamos lo aprendido y avanzamos en la preparación de la Regional Centro-Sur.',target:'2027-04-01T00:00:00-06:00'},
+ {start:'2027-04-01T00:00:00-06:00',end:'2027-04-08T00:00:00-06:00',label:'Estamos afinando los últimos detalles',next:'Regional Centro-Sur · 8 de abril de 2027',detail:'Últimos ajustes antes de entrar a competencia.',target:'2027-04-08T00:00:00-06:00'},
+ {start:'2027-04-08T00:00:00-06:00',end:'2027-04-10T00:00:00-06:00',label:'¡Estamos en la competencia regional!',next:'Regional Centro-Sur · 8 y 9 de abril de 2027',detail:'Llegó el momento de llevar el trabajo a la pista. ¡Vamos Gallos!',target:'2027-04-10T00:00:00-06:00',active:true},
+ {start:'2027-04-10T00:00:00-06:00',end:'2027-06-02T00:00:00-06:00',label:'Estamos dando seguimiento a la regional',next:'Siguiente fecha del calendario: Final Nacional · 9 de junio de 2027',detail:'La participación en la Final Nacional está sujeta a los resultados y criterios de clasificación.',target:'2027-06-02T00:00:00-06:00'},
+ {start:'2027-06-02T00:00:00-06:00',end:'2027-06-09T00:00:00-06:00',label:'Estamos afinando los últimos detalles',next:'Final Nacional · 9 de junio de 2027',detail:'Preparación final de entregables para la siguiente etapa, en caso de clasificación.',target:'2027-06-09T00:00:00-06:00'},
+ {start:'2027-06-09T00:00:00-06:00',end:'2027-06-12T00:00:00-06:00',label:'¡Estamos en la Final Nacional!',next:'Final Nacional · 9 al 11 de junio de 2027',detail:'La etapa nacional del calendario está en marcha.',target:'2027-06-12T00:00:00-06:00',active:true}
+];
+function updateCountdown(){
+ const now=Date.now();let stage=stages.find(item=>now>=Date.parse(item.start)&&now<Date.parse(item.end));
+ if(!stage)stage=stages.find(item=>now<Date.parse(item.start));
+ const label=document.getElementById('phase-label'),next=document.getElementById('next-event'),detail=document.getElementById('phase-detail'),box=document.getElementById('countdown');
+ if(!label||!next||!detail||!box)return;
+ if(!stage){label.textContent='Temporada 2027 · etapa nacional concluida';next.textContent='Gracias por acompañar a Gallos Racing.';detail.textContent='Mismo objetivo. Nuevo equipo.';box.innerHTML='<span class="text-gradient text-xl sm:text-3xl font-bold font-orbitron">¡La historia continúa!</span>';return;}
+ label.textContent=stage.label;next.textContent=stage.next;detail.textContent=stage.detail;
+ const distance=Math.max(0,Date.parse(stage.target)-now);
+ const values={days:Math.floor(distance/86400000),hours:Math.floor(distance%86400000/3600000),minutes:Math.floor(distance%3600000/60000),seconds:Math.floor(distance%60000/1000)};
+ Object.entries(values).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=String(value).padStart(2,'0');});
+ if(stage.active)box.setAttribute('aria-label','Competencia en curso');else box.setAttribute('aria-label','Cuenta regresiva a la siguiente etapa');
+}
+updateCountdown();setInterval(updateCountdown,1000);
 
-        window.addEventListener('scroll', () => {
-            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrolled = (winScroll / height) * 100;
-            document.getElementById("progress-bar").style.width = scrolled + "%";
+</script>
+<script>
+/* Partículas de velocidad del legado: colores oficiales Gallos Racing. */
+(() => {
+    const canvas = document.getElementById("speedCanvas");
+    if (!canvas) return;
+    const section = canvas.closest("#logro");
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
-            const reveals = document.querySelectorAll('.reveal');
-            reveals.forEach(el => {
-                const windowHeight = window.innerHeight;
-                const revealTop = el.getBoundingClientRect().top;
-                const revealPoint = 100;
-                if (revealTop < windowHeight - revealPoint) {
-                    el.classList.add('active');
-                }
-            });
-        });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const colors = ["9,252,255", "126,53,228", "15,0,148"];
+    let particles = [];
+    let frame = null;
+    let width = 0;
+    let height = 0;
 
-        window.dispatchEvent(new Event('scroll'));
+    function resizeCanvas() {
+        const rect = section.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(1, rect.width);
+        height = Math.max(1, rect.height);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        createParticles(reduceMotion ? 24 : 60);
+    }
 
-        // Contador ajustado a tu fecha de competencia
-        const countdownDate = new Date("July 2, 2026 08:00:00").getTime();
+    function createParticles(amount) {
+        particles = Array.from({ length: amount }, () => ({
+            x: width / 2, y: height / 2,
+            angle: Math.random() * Math.PI * 2,
+            speed: Math.random() * 1.2 + 0.5,
+            size: Math.random() * 1.8 + 0.4,
+            color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+    }
 
-        const x = setInterval(function() {
-            const now = new Date().getTime();
-            const distance = countdownDate - now;
+    function drawParticles() {
+        ctx.fillStyle = "rgba(0,0,0,0.16)";
+        ctx.fillRect(0, 0, width, height);
+        particles.forEach(p => {
+            const previousX = p.x, previousY = p.y;
+            p.x += Math.cos(p.angle) * p.speed;
+            p.y += Math.sin(p.angle) * p.speed;
+            if (!reduceMotion) p.speed *= 1.018;
 
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(${p.color},0.78)`;
+            ctx.lineWidth = p.size;
+            ctx.shadowBlur = 8;
+            ctx.shadowColor = `rgba(${p.color},0.55)`;
+            ctx.moveTo(previousX, previousY);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+            ctx.shadowBlur = 0;
 
-            document.getElementById("days").innerHTML = days < 10 ? "0" + days : days;
-            document.getElementById("hours").innerHTML = hours < 10 ? "0" + hours : hours;
-            document.getElementById("minutes").innerHTML = minutes < 10 ? "0" + minutes : minutes;
-            document.getElementById("seconds").innerHTML = seconds < 10 ? "0" + seconds : seconds;
-
-            if (distance < 0) {
-                clearInterval(x);
-                document.getElementById("countdown").innerHTML = "<span class='text-gradient text-3xl font-bold'>¡Ya estamos compitiendo!</span>";
+            if (p.x < 0 || p.x > width || p.y < 0 || p.y > height || p.speed > 12) {
+                p.x = width / 2; p.y = height / 2;
+                p.angle = Math.random() * Math.PI * 2;
+                p.speed = Math.random() * 1.2 + 0.5;
             }
-        }, 1000);
-
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                const targetId = this.getAttribute('href');
-                if (targetId.startsWith('#')) {
-                    e.preventDefault();
-                    document.querySelector(targetId).scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                }
-            });
         });
+    }
 
-        // Configuración optimizada del Canvas de partículas
-        const canvas = document.getElementById("speedCanvas");
-        const ctx = canvas.getContext("2d");
+    function animate() {
+        if (!section.isConnected) return;
+        drawParticles();
+        if (!reduceMotion) frame = window.requestAnimationFrame(animate);
+    }
 
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+    resizeCanvas();
+    if (reduceMotion) drawParticles();
+    else animate();
 
-        let particles = [];
+    window.addEventListener("resize", resizeCanvas, { passive: true });
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden && frame) {
+            cancelAnimationFrame(frame);
+            frame = null;
+        } else if (!document.hidden && !reduceMotion && !frame) animate();
+    });
+})();
+</script>
 
-        function createParticles(num) {
-            particles = [];
-            for (let i = 0; i < num; i++) {
-                particles.push({
-                    x: canvas.width / 2,
-                    y: canvas.height / 2,
-                    angle: Math.random() * Math.PI * 2,
-                    speed: Math.random() * 1 + 0.5,
-                    size: Math.random() * 2
-                });
-            }
-        }
 
-        function drawParticles() {
-            // Se usa opacidad baja para dejar un rastro (motion blur) sin ocultar el contenido HTML
-            ctx.fillStyle = "rgba(0,0,0,0.15)";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
+<script>
+/* Pit Display: exploración 3D y recorrido cinematográfico. */
+(() => {
+  const viewer = document.getElementById('pitDisplayModel');
+  if (!viewer) return;
+  const explore = document.getElementById('pitExploreBtn');
+  const tour = document.getElementById('pitTourBtn');
+  const reset = document.getElementById('pitResetBtn');
+  const photos = [...document.querySelectorAll('[data-pit-view]')];
 
-            particles.forEach(p => {
-                let vx = Math.cos(p.angle) * p.speed;
-                let vy = Math.sin(p.angle) * p.speed;
+  const setMode = (mode) => {
+    const isTour = mode === 'tour';
+    if (isTour) {
+      viewer.setAttribute('auto-rotate', '');
+      viewer.setAttribute('rotation-per-second', '9deg');
+      explore?.setAttribute('aria-pressed', 'false');
+      tour?.setAttribute('aria-pressed', 'true');
+    } else {
+      viewer.removeAttribute('auto-rotate');
+      explore?.setAttribute('aria-pressed', 'true');
+      tour?.setAttribute('aria-pressed', 'false');
+    }
+  };
 
-                let prevX = p.x;
-                let prevY = p.y;
+  explore?.addEventListener('click', () => setMode('explore'));
+  tour?.addEventListener('click', () => setMode('tour'));
+  reset?.addEventListener('click', () => {
+    viewer.cameraOrbit = '32deg 72deg 115%';
+    viewer.fieldOfView = '30deg';
+    viewer.jumpCameraToGoal();
+    setMode('tour');
+  });
 
-                p.x += vx;
-                p.y += vy;
-                p.speed *= 1.025;
+  const cameraViews = {
+    front: '0deg 78deg 115%',
+    side: '90deg 78deg 115%',
+    top: '0deg 8deg 125%',
+    side2: '180deg 78deg 115%'
+  };
+  photos.forEach(button => {
+    button.addEventListener('click', () => {
+      photos.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      setMode('explore');
+      const orbit = cameraViews[button.dataset.pitView];
+      if (orbit) {
+        viewer.cameraOrbit = orbit;
+        viewer.jumpCameraToGoal();
+      }
+    });
+  });
 
-                // Colores oficiales del equipo integrados en la animación
-                const colors = [
-                    "9,252,255",   // #09fcff Cyan
-                    "126,53,228",  // #7e35e4 Morado
-                    "15,0,148"     // #0f0094 Azul Oscuro
-                ];
-                let color = colors[Math.floor(Math.random() * colors.length)];
+  viewer.addEventListener('error', () => {
+    const frame = viewer.closest('.pit-hero-frame');
+    if (frame) {
+      if (!frame.querySelector('.pit-model-fallback')) {
+        const fallback = document.createElement('div');
+        fallback.className = 'pit-model-fallback absolute inset-0 z-[2] flex flex-col items-center justify-center gap-3 bg-black/90 p-6 text-center';
+        fallback.innerHTML = '<img src="./static/img/gra1-legacy/gra1-tres-cuartos-izquierda.webp" alt="GRA1 Gallos Racing generación 2026" style="max-height:72%;max-width:90%;object-fit:contain"><p class="text-xs text-amber-300">No se pudo cargar el modelo 3D del GRA1. La vista fotográfica permanece disponible.</p>';
+        frame.appendChild(fallback);
+      }
+    }
+  });
+})();
+</script>
 
-                ctx.shadowBlur = 8;
-                ctx.shadowColor = `rgba(${color},0.6)`;
 
-                ctx.beginPath();
-                ctx.strokeStyle = `rgba(${color},0.8)`;
-                ctx.lineWidth = p.size;
-                ctx.moveTo(prevX, prevY);
-                ctx.lineTo(p.x, p.y);
-                ctx.stroke();
-
-                ctx.shadowBlur = 0;
-
-                if (p.x < 0 || p.x > canvas.width || p.y < 0 || p.y > canvas.height) {
-                    p.x = canvas.width / 2;
-                    p.y = canvas.height / 2;
-                    p.speed = Math.random() * 2;
-                    p.angle = Math.random() * Math.PI * 2;
-                }
-            });
-        }
-
-        function animate() {
-            drawParticles();
-            requestAnimationFrame(animate);
-        }
-
-        window.addEventListener("resize", () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            createParticles(60);
-        });
-
-        createParticles(60);
-        animate();
-
-        document.addEventListener("DOMContentLoaded", () => {
-            const track = document.getElementById("carouselTrack");
-            const prevBtn = document.getElementById("prevBtn");
-            const nextBtn = document.getElementById("nextBtn");
-            const dotsContainer = document.getElementById("carouselDots");
-            const slides = Array.from(track.children);
-            
-            let currentIndex = 0;
-            let autoPlayTimer;
-
-            // Generar los puntitos de navegación basados en el número de slides reales
-            slides.forEach((_, index) => {
-                const dot = document.createElement("button");
-                dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${index === 0 ? 'bg-[#09fcff] w-6' : 'bg-white/30 hover:bg-white/60'}`;
-                dot.setAttribute("aria-label", `Ir a foto ${index + 1}`);
-                dot.addEventListener("click", () => updateCarousel(index));
-                dotsContainer.appendChild(dot);
-            });
-
-            const dots = Array.from(dotsContainer.children);
-
-            // Función central para actualizar la posición
-            function updateCarousel(index) {
-                currentIndex = index;
-                
-                // Mover el contenedor deslizable
-                track.style.transform = `translateX(-${currentIndex * 100}%)`;
-                
-                // Actualizar los puntitos
-                dots.forEach((dot, i) => {
-                    if (i === currentIndex) {
-                        dot.className = "w-2 h-2 rounded-full transition-all duration-300 bg-[#09fcff] w-6";
-                    } else {
-                        dot.className = "w-2 h-2 rounded-full transition-all duration-300 bg-white/30 hover:bg-white/60";
-                    }
-                });
-
-                // Reiniciar el temporizador de auto-reproducción si el usuario interactuó
-                startAutoPlay();
-            }
-
-            // Manejo de botones de dirección
-            nextBtn.addEventListener("click", () => {
-                let nextIndex = (currentIndex + 1) % slides.length;
-                updateCarousel(nextIndex);
-            });
-
-            prevBtn.addEventListener("click", () => {
-                let prevIndex = (currentIndex - 1 + slides.length) % slides.length;
-                updateCarousel(prevIndex);
-            });
-
-            // Auto-reproducción cíclica cada 5 segundos
-            function startAutoPlay() {
-                clearInterval(autoPlayTimer);
-                autoPlayTimer = setInterval(() => {
-                    let nextIndex = (currentIndex + 1) % slides.length;
-                    updateCarousel(nextIndex);
-                }, 5000);
-            }
-
-            // Inicializar autoplay
-            startAutoPlay();
-        });
-    </script>
-</body>
+<script>
+(() => {
+  const gra1Frame = document.querySelector('.gra1-hero-frame');
+  if (!gra1Frame) return;
+  ['contextmenu', 'dragstart'].forEach(eventName => {
+    gra1Frame.addEventListener(eventName, event => event.preventDefault());
+  });
+})();
+</script>
+\n</body>
 </html>
